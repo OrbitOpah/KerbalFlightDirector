@@ -1,0 +1,26 @@
+Kerbal Flight Director
+Copyright 2026 OrbitOpah. All Rights Reserved.
+
+You may download the mod and use it in your own game.
+
+You may not change it, share it, upload it anywhere else, or use any of the
+code or the artwork in other work, unless you have my written permission.
+
+Screenshots, videos and streams of the mod are fine.
+
+The source code is in the download so anyone can read what the mod does.
+That does not give permission to use it in other work.
+
+The mod comes without any warranty. You use it at your own risk.
+
+
+Not mine, and not under this license
+------------------------------------
+
+DejaVu Sans Mono and DejaVu Sans Mono Bold, by the DejaVu fonts team.
+Their own license is in the file LICENSE-DejaVu.txt, in the folder
+GameData/Telemachus/Plugins/PluginData/Telemachus/kfd/fonts.
+Source: https://dejavu-fonts.github.io
+
+Telemachus Reborn and ModuleManager are needed to run the mod. They belong
+to their own authors and are not included in the download.
