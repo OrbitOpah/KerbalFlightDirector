@@ -8,7 +8,7 @@ It runs in a browser window, so it also works on a tablet, a phone or another co
 
 There are 15 windows with various forms of telemetry and control.
 
-How to use each window, and the math behind it, will be in the forum thread. The link comes on the [GitHub page](https://github.com/OrbitOpah/KerbalFlightDirector) when the thread is up.
+How to use each window, and the math behind it, is in the [forum thread](https://forum.kerbalspaceprogram.com/topic/232427-112x-kerbal-flight-director-kfd-mission-control-on-any-screen/).
 
 ## KFD UI
 
@@ -157,7 +157,7 @@ The guard also refuses other Telemachus tools that run as a web page on the inte
 - The page only works on port 8085. If you change the port in Telemachus Reborn it opens but gets no data.
 - Times are in Kerbin days, even if your game is set to Earth time.
 
-If something looks wrong or is not intuitive, please let me know. Put it on the [issue tracker](https://github.com/OrbitOpah/KerbalFlightDirector/issues) or in the forum thread, with your `KSP.log` and the version of Telemachus Reborn. `KSP.log` is in your KSP folder.
+If something looks wrong or is not intuitive, please let me know. Put it on the [issue tracker](https://github.com/OrbitOpah/KerbalFlightDirector/issues) or in the [forum thread](https://forum.kerbalspaceprogram.com/topic/232427-112x-kerbal-flight-director-kfd-mission-control-on-any-screen/), with your `KSP.log` and the version of Telemachus Reborn. `KSP.log` is in your KSP folder.
 
 ## License
 
