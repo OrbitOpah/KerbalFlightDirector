@@ -163,7 +163,7 @@ If something looks wrong or is not intuitive, please let me know. Put it on the 
 
 All Rights Reserved, see [LICENSE.txt](LICENSE.txt). You may use the mod in your own game. You may not change it, share it or use the code or the artwork in other work. Screenshots, videos and streams are fine.
 
-The source code is in the zip, in the folder `Source` and in the page itself.
+The source code is in this repository: the plugin in `plugin`, the page in `ui`.
 
 Telemachus Reborn (MIT license) and ModuleManager belong to their own authors and are not included in the download.
 

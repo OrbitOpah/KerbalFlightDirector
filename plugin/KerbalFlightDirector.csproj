@@ -1,0 +1,31 @@
+<!-- Build file for the plugin. Needs KerbalFlightDirector.csproj.user next to it: it holds the path to the KSP folder. -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- .NET Framework 4.7.2 and C# 12. Telemachus builds with the same two and runs in KSP 1.12. -->
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>12</LangVersion>
+
+    <!-- DLL name, and the name the game lists the mod under. -->
+    <AssemblyName>KerbalFlightDirector</AssemblyName>
+    <RootNamespace>KerbalFlightDirector</RootNamespace>
+
+    <!-- KSPBuildTools also writes this into the DLL in the form the game reads. -->
+    <Version>1.0.0</Version>
+
+    <!-- Every build copies the DLL to GameData\KerbalFlightDirector\Plugins in the project folder.
+         That folder is linked into the game's GameData. -->
+    <KSPBT_ModRoot>$(MSBuildThisFileDirectory)../GameData/KerbalFlightDirector</KSPBT_ModRoot>
+    <KSPBT_ModPluginFolder>Plugins</KSPBT_ModPluginFolder>
+
+    <!-- KSPBuildTools can fetch other mods through CKAN before a build. Nothing to fetch here, so CKAN stays out of it. -->
+    <KSPBT_InstallCKANDependencies>false</KSPBT_InstallCKANDependencies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Finds the game's own DLLs in the KSP folder (path in the .user file), so they stay out of the repo.
+         Pinned to 1.1.1: a new release does not get to change the build unannounced. -->
+    <PackageReference Include="KSPBuildTools" Version="1.1.1" />
+  </ItemGroup>
+
+</Project>
