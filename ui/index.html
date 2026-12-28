@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- The page the browser opens. Holds nothing itself: main.js puts the drawing in. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Kerbal Flight Director</title>
+
+  <!-- An iPhone has no full screen for a page. Added to its Home Screen, the page opens without Safari's bars. -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+  <!-- The icon of the tab and of the page's own window: the picture of the toolbar button in the game, 64 px, written
+       into the page. With a file the browser would ask for, a missing one is a 404 from Telemachus on every load. -->
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEXg4ObV1du9vcKtrbKkpKmbm6BPlliAgIRIW0wvVDUyMzQYGBoLCw0KCgoJCQ0AAACGYhSoAAABmUlEQVR4Xu1WMUvDQBT+Lk0pdao4uMYWdC1WxVE0dBMLIt3ERRcXBwdBsFhwcRD9BbrrUN0KDq4upYuDUCWrqKTdNDSJ3LskzcWSbgWp33K5x8d9733v5RLmIh6q04kldFT2GkvIKQMU8E8QGBEfVF7r1+rYLZ720ncnD3y7u1YEm9/WyAciuKYFt2IewjSFOyZQv69nJKO+jeSSNF32Zu8Ejhss8KWsARmA7V8bbxKhe86OeWCDK7tQyuuLtsGf/V48I02SAdQSmqEc3AqqkfnOoxZUAVh+iq0WlGWi5mGECF044oADIPHonUVvZTAPNnkUwrh47g3MVYTggZwEUD1q0XqqgYmIZ6p3QqoIi8LZbHZKENpCxCOoquZQVT0YoG4FOWzhUibUQL0JCCv4kAjvTeR5wE8SKVjtntnOTgNJWUIpuSEn3AYwHfGhhDNJY/KCtiSh6ilgRk9gzlPUwQq6EGROQ04+gr9xiVFdL+2+lbBZ34dPmt9fSHDCEK4gSnKi0D/JoFm5mHYMIckRkWD2gI87G/R78ANRm1pBEk9qLgAAAABJRU5ErkJggg==">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="themes.css">
+</head>
+<body>
+  <!-- Empty on purpose. main.js puts the drawing in here. -->
+  <div id="screen"></div>
+
+  <!-- Shown in place of the drawing on a browser that is too old for the page. -->
+  <div id="too-old">
+    <h1>Kerbal Flight Director</h1>
+    <div class="cue"><b>BROWSER TOO OLD</b><br>This browser can't show the page.</div>
+    <p>Update the browser and open the page again.</p>
+    <p class="more">If there is no update for it, the device is too old. Use a newer tablet, phone or computer.</p>
+  </div>
+
+  <script>
+    // Written in the JavaScript of 2009, so that an old browser can run it.
+    // Of all the page uses, these three came last: Chrome and Edge 104, Firefox 90, Safari 15.4.
+    var hasModules = "noModule" in document.createElement("script");
+    var hasAt = typeof Array.prototype.at === "function";
+    var hasTranslate = "translate" in document.documentElement.style;
+
+    if (!hasModules || !hasAt || !hasTranslate) {
+      document.getElementById("screen").style.display = "none";
+      document.getElementById("too-old").style.display = "block";
+      // Ends the loading here, so main.js never starts and asks the game for nothing.
+      window.stop();
+    }
+  </script>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

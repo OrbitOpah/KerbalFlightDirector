@@ -1,0 +1,413 @@
+/* The colours of the nine looks beside Dark Mode, which has no block: it is the drawing as drawn. theme.js names the look
+   on <html> as data-theme, and every colour of the drawing reads its variable here.
+   --c-<colour> is a colour as drawn. --<job>-<colour> is the same colour where it stands for something else: fill, line and
+   text by what is painted, the other jobs by the mark data-paint of the piece (JOBS in theme.js).
+   Written by tests/sheets/themes/colours.py: a colour is changed there, and this file is written anew. */
+
+[data-theme="light"] {
+  /* Grounds */
+  --c-0b0b0d: #b8bcc4; --c-18181c: #dadde2; --c-27272e: #c7cbd3; --c-2c2c33: #bfc2cc;
+  /* Text */
+  --c-8ef0a8: #0a5c2c; --c-e0e0e6: #1c1d24; --c-a6a6ba: #444755; --c-b8b8c8: #383b48; --c-7a7a8c: #5d606e;
+  --c-c9dccf: #ffffff; --c-6a6a78: #6d707e;
+  /* Lines */
+  --c-9a9aac: #5d6070; --c-5a5a5a: #9ca0ab; --c-4a4a4a: #7e8293; --c-3c3c48: #a0a4b0; --c-34343c: #abaeba;
+  --c-2d2d34: #c2c6cf;
+  /* States */
+  --c-ffb000: #814700; --c-ff0000: #ae001a; --c-196338: #196338; --c-4f9658: #196231; --c-003c00: #bcd9c4;
+  --c-58b877: #489061; --c-1e6e2c: #6fae82; --c-03200a: #d5eadb;
+  /* Things with a colour of their own */
+  --c-f06ee0: #ae1898; --c-f59a3c: #ad3a03; --c-4fc3f7: #066792; --c-3d8bff: #1f55d6; --c-86b9ee: #2461a9;
+  --c-4d9dff: #006d68; --c-ff7a8a: #b32c44; --c-c8a0ff: #7440c4;
+  /* Flight markers */
+  --c-bfea00: #526900; --c-bb44ff: #8420cc; --c-33ccff: #006985; --c-ff55cc: #ae1898; --c-4a86ff: #2450d0;
+  --c-ffffff: #14151b;
+  /* Tanks */
+  --c-735c2e: #c39a43; --c-2e7348: #63b07e; --c-2e3973: #8391d8; --c-734e2e: #ca8252; --c-736a2e: #b0a83c;
+  /* Sky, sea, ground */
+  --c-0b1322: #cadaf0; --c-2b4a85: #6787c2; --c-274378: #7492c8; --c-223b6a: #839ecf; --c-1e345d: #91aad5;
+  --c-140e07: #ecdcc4; --c-6e4d26: #a58b6c; --c-634522: #ae9577; --c-583e1e: #b69e81; --c-4d361b: #bfa98d;
+  --c-9a6a34: #6f5a44;
+  /* Ascent picture */
+  --c-1c2537: #d9e3f4; --c-1e283f: #cad8ef; --c-202d48: #b9cbe9; --c-253b66: #8faad8; --c-1e283d: #cad8ef;
+  --c-2a2a2e: #cbccd2;
+  /* Power picture */
+  --c-1d4a30: #93b7a3; --c-2f7a4c: #6ea482; --c-1c3a57: #95aecc; --c-2f6494: #7196c0; --c-559bd6: #4d7db4;
+  --c-7cc4ff: #2562a7; --c-245c3c: #9fd4b1; --c-0e2a1b: #dff0e5;
+  /* Dock port */
+  --c-5a5a68: #b4b7c3; --c-141418: #6a6d7b; --c-2a2a32: #8e919e; --c-d4d4de: #2a2b33;
+  /* Air of other bodies (in code) */
+  --c-c98a5a: #c98a5a; --c-a070e0: #a070e0; --c-7fc24a: #7fc24a; --c-58c8c0: #58c8c0;
+  /* The same colours where they stand for something else */
+  --c-000000: #000000; --fill-000000: #16171b; --line-000000: #dadde2; --fill-ffb000: #ffb000; --line-ffb000: #c76600;
+  --fill-ff0000: #ff3b30; --line-4f9658: #186f37; --fill-4f9658: #186f37; --text-58b877: #126f36; --fill-8ef0a8: #1f7a3c;
+  --fill-4d9dff: #2f7fe0; --word-e0e0e6: #ffffff; --tag-4f9658: #196338; --tag-3d8bff: #1f55d6; --frame-ffb000: #ffb000;
+  --shape-000000: #f3f4f6; --box-000000: #16171b; --hatch: none;
+}
+
+[data-theme="mono"] {
+  /* Grounds */
+  --c-0b0b0d: #080808; --c-18181c: #161616; --c-27272e: #282828; --c-2c2c33: #2a2a2a;
+  /* Text */
+  --c-8ef0a8: #cfcfcf; --c-e0e0e6: #e6e6e6; --c-a6a6ba: #acacac; --c-b8b8c8: #bcbcbc; --c-7a7a8c: #8c8c8c;
+  --c-c9dccf: #ececec; --c-6a6a78: #7e7e7e;
+  /* Lines */
+  --c-9a9aac: #a0a0a0; --c-5a5a5a: #606060; --c-4a4a4a: #505050; --c-3c3c48: #404040; --c-34343c: #3a3a3a;
+  --c-2d2d34: #303030;
+  /* States */
+  --c-ffb000: #ffffff; --c-ff0000: #ffffff; --c-196338: #686868; --c-4f9658: #b4b4b4; --c-003c00: #303030;
+  --c-58b877: #a6a6a6; --c-1e6e2c: #5c5c5c; --c-03200a: #1c1c1c;
+  /* Things with a colour of their own */
+  --c-f06ee0: #f2f2f2; --c-f59a3c: #c8c8c8; --c-4fc3f7: #c8c8c8; --c-3d8bff: #a8a8a8; --c-86b9ee: #c4c4c4;
+  --c-4d9dff: #9c9c9c; --c-ff7a8a: #d8d8d8; --c-c8a0ff: #b0b0b0;
+  /* Flight markers */
+  --c-bfea00: #ffffff; --c-bb44ff: #c8c8c8; --c-33ccff: #d0d0d0; --c-ff55cc: #f2f2f2; --c-4a86ff: #dcdcdc;
+  --c-ffffff: #ffffff;
+  /* Tanks */
+  --c-735c2e: #7c7c7c; --c-2e7348: #565656; --c-2e3973: #464646; --c-734e2e: #666666; --c-736a2e: #8a8a8a;
+  /* Sky, sea, ground */
+  --c-0b1322: #2c2c2c; --c-2b4a85: #7a7a7a; --c-274378: #707070; --c-223b6a: #646464; --c-1e345d: #595959;
+  --c-140e07: #040404; --c-6e4d26: #4e4e4e; --c-634522: #454545; --c-583e1e: #3c3c3c; --c-4d361b: #333333;
+  --c-9a6a34: #8a8a8a;
+  /* Ascent picture */
+  --c-1c2537: #242424; --c-1e283f: #2b2b2b; --c-202d48: #333333; --c-253b66: #555555; --c-1e283d: #2b2b2b;
+  --c-2a2a2e: #2e2e2e;
+  /* Power picture */
+  --c-1d4a30: #5c5c5c; --c-2f7a4c: #818181; --c-1c3a57: #4c4c4c; --c-2f6494: #686868; --c-559bd6: #858585;
+  --c-7cc4ff: #a4a4a4; --c-245c3c: #565656; --c-0e2a1b: #1c1c1c;
+  /* Dock port */
+  --c-5a5a68: #5e5e5e; --c-141418: #121212; --c-2a2a32: #2c2c2c; --c-d4d4de: #d8d8d8;
+  /* Air of other bodies (in code) */
+  --c-c98a5a: #b0b0b0; --c-a070e0: #8c8c8c; --c-7fc24a: #c8c8c8; --c-58c8c0: #a4a4a4;
+  /* The same colours where they stand for something else */
+  --c-000000: #000000; --fill-000000: #000000; --line-000000: #000000; --fill-ffb000: #c2c2c2; --line-ffb000: #ffffff;
+  --fill-ff0000: #ffffff; --line-4f9658: #ffffff; --fill-4f9658: #ffffff; --text-58b877: #e6e6e6; --fill-8ef0a8: #cfcfcf;
+  --fill-4d9dff: #9c9c9c; --word-e0e0e6: #ffffff; --tag-4f9658: #686868; --tag-3d8bff: #686868; --hatch: rgba(0,0,0,.85);
+}
+
+[data-theme="deutan"],
+[data-theme="light_deutan"] [data-paint~="box"] {
+  /* Grounds */
+  --c-0b0b0d: #0b0b0b; --c-18181c: #181818; --c-27272e: #282828; --c-2c2c33: #2c2c2c;
+  /* Text */
+  --c-8ef0a8: #8df0dc; --c-e0e0e6: #e4e4e4; --c-a6a6ba: #b0b0aa; --c-b8b8c8: #bcbcb8; --c-7a7a8c: #8a8a86;
+  --c-c9dccf: #e4efec; --c-6a6a78: #787874;
+  /* Lines */
+  --c-9a9aac: #a2a29e; --c-5a5a5a: #5e5e5c; --c-4a4a4a: #4c4c4c; --c-3c3c48: #3e3e3e; --c-34343c: #363636;
+  --c-2d2d34: #2e2e2e;
+  /* States */
+  --c-ffb000: #ffc800; --c-ff0000: #ff4dff; --c-196338: #24806f; --c-4f9658: #5cae9b; --c-003c00: #0f3b33;
+  --c-58b877: #73c0b1; --c-1e6e2c: #2a6f61; --c-03200a: #0c211d;
+  /* Things with a colour of their own */
+  --c-f06ee0: #cf7a2a; --c-f59a3c: #d04878; --c-4fc3f7: #a9d2ff; --c-3d8bff: #6088a0; --c-86b9ee: #b4d8ff;
+  --c-4d9dff: #229999; --c-ff7a8a: #ffffbb; --c-c8a0ff: #00dd88;
+  /* Flight markers */
+  --c-bfea00: #ffff9a; --c-bb44ff: #d04878; --c-33ccff: #6088a0; --c-ff55cc: #cf7a2a; --c-4a86ff: #a9d2ff;
+  --c-ffffff: #ffffff;
+  /* Tanks */
+  --c-735c2e: #8a6c1a; --c-2e7348: #2f5fb0; --c-2e3973: #33307a; --c-734e2e: #57401a; --c-736a2e: #8a9793;
+  /* Sky, sea, ground */
+  --c-0b1322: #0b1322; --c-2b4a85: #2b4a85; --c-274378: #274378; --c-223b6a: #223b69; --c-1e345d: #1e335b;
+  --c-140e07: #140e07; --c-6e4d26: #64451f; --c-634522: #5a3e1c; --c-583e1e: #513819; --c-4d361b: #463116;
+  --c-9a6a34: #805828;
+  /* Ascent picture */
+  --c-1c2537: #1c2537; --c-1e283f: #1e283f; --c-202d48: #202d48; --c-253b66: #253b66; --c-1e283d: #1e283d;
+  --c-2a2a2e: #2b2b2b;
+  /* Power picture */
+  --c-1d4a30: #446a62; --c-2f7a4c: #5c958a; --c-1c3a57: #554223; --c-2f6494: #755829; --c-559bd6: #966e2f;
+  --c-7cc4ff: #b98636; --c-245c3c: #2b5f54; --c-0e2a1b: #0e2a25;
+  /* Dock port */
+  --c-5a5a68: #5e5e5e; --c-141418: #141414; --c-2a2a32: #2c2c2c; --c-d4d4de: #d8d8d8;
+  /* Air of other bodies (in code) */
+  --c-c98a5a: #c98a5a; --c-a070e0: #8a7ae0; --c-7fc24a: #d8d070; --c-58c8c0: #a8c8c0;
+  /* The same colours where they stand for something else */
+  --c-000000: #000000; --fill-000000: #000000; --line-000000: #000000; --fill-ffb000: #ffc800; --line-ffb000: #ffc800;
+  --fill-ff0000: #ff4dff; --line-4f9658: #22aa33; --fill-4f9658: #22aa33; --text-58b877: #22aa33; --fill-8ef0a8: #8df0dc;
+  --fill-4d9dff: #4d9dff; --word-e0e0e6: #ffffff; --tag-4f9658: #24806f; --tag-3d8bff: #567a90; --hatch: rgba(24,24,24,.7);
+}
+
+[data-theme="protan"],
+[data-theme="light_protan"] [data-paint~="box"] {
+  /* Grounds */
+  --c-0b0b0d: #0b0b0b; --c-18181c: #181818; --c-27272e: #282828; --c-2c2c33: #2c2c2c;
+  /* Text */
+  --c-8ef0a8: #8df0e0; --c-e0e0e6: #e4e4e4; --c-a6a6ba: #b0b0aa; --c-b8b8c8: #bcbcb8; --c-7a7a8c: #8a8a86;
+  --c-c9dccf: #e4efec; --c-6a6a78: #787874;
+  /* Lines */
+  --c-9a9aac: #a2a29e; --c-5a5a5a: #5e5e5c; --c-4a4a4a: #4c4c4c; --c-3c3c48: #3e3e3e; --c-34343c: #363636;
+  --c-2d2d34: #2e2e2e;
+  /* States */
+  --c-ffb000: #ffd000; --c-ff0000: #ff80ff; --c-196338: #207665; --c-4f9658: #5cae9b; --c-003c00: #0f3b33;
+  --c-58b877: #73c0b4; --c-1e6e2c: #2a6f61; --c-03200a: #0c211d;
+  /* Things with a colour of their own */
+  --c-f06ee0: #d8842e; --c-f59a3c: #f7688a; --c-4fc3f7: #a9d2ff; --c-3d8bff: #3880b0; --c-86b9ee: #a9d2ff;
+  --c-4d9dff: #aabb77; --c-ff7a8a: #ffffaa; --c-c8a0ff: #cc7766;
+  /* Flight markers */
+  --c-bfea00: #ffff9a; --c-bb44ff: #f7688a; --c-33ccff: #3880b0; --c-ff55cc: #d8842e; --c-4a86ff: #a9d2ff;
+  --c-ffffff: #ffffff;
+  /* Tanks */
+  --c-735c2e: #82711a; --c-2e7348: #2f5fb0; --c-2e3973: #33307a; --c-734e2e: #54451a; --c-736a2e: #8a9793;
+  /* Sky, sea, ground */
+  --c-0b1322: #0b1322; --c-2b4a85: #2b4a85; --c-274378: #274378; --c-223b6a: #223b69; --c-1e345d: #1e335b;
+  --c-140e07: #140e07; --c-6e4d26: #6a4a22; --c-634522: #60431f; --c-583e1e: #553c1c; --c-4d361b: #4a3418;
+  --c-9a6a34: #8a6030;
+  /* Ascent picture */
+  --c-1c2537: #1c2537; --c-1e283f: #1e283f; --c-202d48: #202d48; --c-253b66: #253b66; --c-1e283d: #1e283d;
+  --c-2a2a2e: #2b2b2b;
+  /* Power picture */
+  --c-1d4a30: #446a64; --c-2f7a4c: #5c958c; --c-1c3a57: #584423; --c-2f6494: #795b28; --c-559bd6: #9b722e;
+  --c-7cc4ff: #c08c34; --c-245c3c: #2b5f54; --c-0e2a1b: #0e2a25;
+  /* Dock port */
+  --c-5a5a68: #5e5e5e; --c-141418: #141414; --c-2a2a32: #2c2c2c; --c-d4d4de: #d8d8d8;
+  /* Air of other bodies (in code) */
+  --c-c98a5a: #c98a5a; --c-a070e0: #8a7ae0; --c-7fc24a: #d8d070; --c-58c8c0: #a8c8c0;
+  /* The same colours where they stand for something else */
+  --c-000000: #000000; --fill-000000: #000000; --line-000000: #000000; --fill-ffb000: #ffd000; --line-ffb000: #ffd000;
+  --fill-ff0000: #ff80ff; --line-4f9658: #4f9a1f; --fill-4f9658: #4f9a1f; --text-58b877: #4f9a1f; --fill-8ef0a8: #8df0e0;
+  --fill-4d9dff: #4d9dff; --word-e0e0e6: #ffffff; --tag-4f9658: #207665; --tag-3d8bff: #3375a1; --hatch: rgba(24,24,24,.7);
+}
+
+[data-theme="tritan"],
+[data-theme="light_tritan"] [data-paint~="box"] {
+  /* Grounds */
+  --c-0b0b0d: #0b0b0b; --c-18181c: #181818; --c-27272e: #282828; --c-2c2c33: #2c2c2c;
+  /* Text */
+  --c-8ef0a8: #7ceccb; --c-e0e0e6: #e4e4e4; --c-a6a6ba: #b0b0aa; --c-b8b8c8: #bcbcb8; --c-7a7a8c: #8a8a86;
+  --c-c9dccf: #e4efec; --c-6a6a78: #787874;
+  /* Lines */
+  --c-9a9aac: #a2a29e; --c-5a5a5a: #5e5e5c; --c-4a4a4a: #4c4c4c; --c-3c3c48: #3e3e3e; --c-34343c: #363636;
+  --c-2d2d34: #2e2e2e;
+  /* States */
+  --c-ffb000: #ffc861; --c-ff0000: #ff5c94; --c-196338: #1f7d68; --c-4f9658: #4f9e88; --c-003c00: #0f3b33;
+  --c-58b877: #5eac95; --c-1e6e2c: #1f6f5c; --c-03200a: #0a211b;
+  /* Things with a colour of their own */
+  --c-f06ee0: #e07bff; --c-f59a3c: #a08a1c; --c-4fc3f7: #2f93b4; --c-3d8bff: #8f6bff; --c-86b9ee: #9c8cff;
+  --c-4d9dff: #889911; --c-ff7a8a: #99cc00; --c-c8a0ff: #9966dd;
+  /* Flight markers */
+  --c-bfea00: #aadd11; --c-bb44ff: #8f6bff; --c-33ccff: #2a9cb8; --c-ff55cc: #e07bff; --c-4a86ff: #c08a2e;
+  --c-ffffff: #ffffff;
+  /* Tanks */
+  --c-735c2e: #96503f; --c-2e7348: #2b8c80; --c-2e3973: #1c4660; --c-734e2e: #5a2a2a; --c-736a2e: #7f7975;
+  /* Sky, sea, ground */
+  --c-0b1322: #0b1322; --c-2b4a85: #2b4a85; --c-274378: #274378; --c-223b6a: #223b69; --c-1e345d: #1e335b;
+  --c-140e07: #140e07; --c-6e4d26: #7a4636; --c-634522: #6e3f30; --c-583e1e: #62392b; --c-4d361b: #543125;
+  --c-9a6a34: #a5624e;
+  /* Ascent picture */
+  --c-1c2537: #1c2537; --c-1e283f: #1e283f; --c-202d48: #202d48; --c-253b66: #253b66; --c-1e283d: #1e283d;
+  --c-2a2a2e: #2b2b2b;
+  /* Power picture */
+  --c-1d4a30: #2f4941; --c-2f7a4c: #457769; --c-1c3a57: #463448; --c-2f6494: #6a4a6e; --c-559bd6: #98659e;
+  --c-7cc4ff: #cf86d8; --c-245c3c: #1f5f50; --c-0e2a1b: #0b2a22;
+  /* Dock port */
+  --c-5a5a68: #5e5e5e; --c-141418: #141414; --c-2a2a32: #2c2c2c; --c-d4d4de: #d8d8d8;
+  /* Air of other bodies (in code) */
+  --c-c98a5a: #c98a5a; --c-a070e0: #9a7ae0; --c-7fc24a: #d8d070; --c-58c8c0: #4fa8b8;
+  /* The same colours where they stand for something else */
+  --c-000000: #000000; --fill-000000: #000000; --line-000000: #000000; --fill-ffb000: #ffc861; --line-ffb000: #ffc861;
+  --fill-ff0000: #ff4040; --line-4f9658: #1f9a78; --fill-4f9658: #1f9a78; --text-58b877: #4f9e88; --fill-8ef0a8: #7ceccb;
+  --fill-4d9dff: #4d9dff; --word-e0e0e6: #ffffff; --tag-4f9658: #1f7d68; --tag-3d8bff: #7b5cdc; --hatch: rgba(24,24,24,.7);
+}
+
+[data-theme="light_mono"] {
+  /* Grounds */
+  --c-0b0b0d: #bbbbbb; --c-18181c: #dcdcdc; --c-27272e: #d2d2d2; --c-2c2c33: #c8c8c8;
+  /* Text */
+  --c-8ef0a8: #303030; --c-e0e0e6: #1d1d1d; --c-a6a6ba: #484848; --c-b8b8c8: #3b3b3b; --c-7a7a8c: #606060;
+  --c-c9dccf: #ffffff; --c-6a6a78: #707070;
+  /* Lines */
+  --c-9a9aac: #616161; --c-5a5a5a: #9f9f9f; --c-4a4a4a: #828282; --c-3c3c48: #a3a3a3; --c-34343c: #aeaeae;
+  --c-2d2d34: #c5c5c5;
+  /* States */
+  --c-ffb000: #000000; --c-ff0000: #000000; --c-196338: #666666; --c-4f9658: #4a4a4a; --c-003c00: #c4c4c4;
+  --c-58b877: #565656; --c-1e6e2c: #a0a0a0; --c-03200a: #e5e5e5;
+  /* Things with a colour of their own */
+  --c-f06ee0: #0a0a0a; --c-f59a3c: #404040; --c-4fc3f7: #404040; --c-3d8bff: #565656; --c-86b9ee: #484848;
+  --c-4d9dff: #5c5c5c; --c-ff7a8a: #383838; --c-c8a0ff: #505050;
+  /* Flight markers */
+  --c-bfea00: #000000; --c-bb44ff: #404040; --c-33ccff: #383838; --c-ff55cc: #0a0a0a; --c-4a86ff: #2c2c2c;
+  --c-ffffff: #000000;
+  /* Tanks */
+  --c-735c2e: #8c8c8c; --c-2e7348: #b2b2b2; --c-2e3973: #c2c2c2; --c-734e2e: #9c9c9c; --c-736a2e: #787878;
+  /* Sky, sea, ground */
+  --c-0b1322: #d8d8d8; --c-2b4a85: #7e7e7e; --c-274378: #8a8a8a; --c-223b6a: #979797; --c-1e345d: #a4a4a4;
+  --c-140e07: #f6f6f6; --c-6e4d26: #9a9a9a; --c-634522: #a5a5a5; --c-583e1e: #b0b0b0; --c-4d361b: #bcbcbc;
+  --c-9a6a34: #5a5a5a;
+  /* Ascent picture */
+  --c-1c2537: #e2e2e2; --c-1e283f: #d7d7d7; --c-202d48: #cacaca; --c-253b66: #a9a9a9; --c-1e283d: #d7d7d7;
+  --c-2a2a2e: #cccccc;
+  /* Power picture */
+  --c-1d4a30: #9b9b9b; --c-2f7a4c: #787878; --c-1c3a57: #ababab; --c-2f6494: #929292; --c-559bd6: #787878;
+  --c-7cc4ff: #5c5c5c; --c-245c3c: #b4b4b4; --c-0e2a1b: #ececec;
+  /* Dock port */
+  --c-5a5a68: #b7b7b7; --c-141418: #6d6d6d; --c-2a2a32: #919191; --c-d4d4de: #2b2b2b;
+  /* Air of other bodies (in code) */
+  --c-c98a5a: #989898; --c-a070e0: #888888; --c-7fc24a: #b0b0b0; --c-58c8c0: #b7b7b7;
+  /* The same colours where they stand for something else */
+  --c-000000: #ffffff; --fill-000000: #ffffff; --line-000000: #dcdcdc; --fill-ffb000: #404040; --line-ffb000: #000000;
+  --fill-ff0000: #000000; --line-4f9658: #000000; --fill-4f9658: #000000; --text-58b877: #1c1c1c; --fill-8ef0a8: #303030;
+  --fill-4d9dff: #6e6e6e; --word-e0e0e6: #ffffff; --tag-4f9658: #666666; --tag-3d8bff: #666666; --frame-ffb000: #000000;
+  --shape-000000: #f3f4f6; --box-000000: #ffffff; --hatch: rgba(255,255,255,.75);
+}
+
+[data-theme="light_deutan"] {
+  /* Grounds */
+  --c-0b0b0d: #bbbbbb; --c-18181c: #dcdcdc; --c-27272e: #d2d2d2; --c-2c2c33: #c8c8c8;
+  /* Text */
+  --c-8ef0a8: #042e27; --c-e0e0e6: #1c1c1c; --c-a6a6ba: #545454; --c-b8b8c8: #3b3b3b; --c-7a7a8c: #606060;
+  --c-c9dccf: #ffffff; --c-6a6a78: #707070;
+  /* Lines */
+  --c-9a9aac: #616161; --c-5a5a5a: #9f9f9f; --c-4a4a4a: #828282; --c-3c3c48: #a3a3a3; --c-34343c: #aeaeae;
+  --c-2d2d34: #c5c5c5;
+  /* States */
+  --c-ffb000: #764e00; --c-ff0000: #9000b3; --c-196338: #186b5c; --c-4f9658: #246759; --c-003c00: #b9d6cf;
+  --c-58b877: #539285; --c-1e6e2c: #6fa89c; --c-03200a: #d3e6e1;
+  /* Things with a colour of their own */
+  --c-f06ee0: #502000; --c-f59a3c: #700060; --c-4fc3f7: #0000c0; --c-3d8bff: #506060; --c-86b9ee: #101090;
+  --c-4d9dff: #176f6f; --c-ff7a8a: #61614d; --c-c8a0ff: #200070;
+  /* Flight markers */
+  --c-bfea00: #60624b; --c-bb44ff: #000080; --c-33ccff: #304060; --c-ff55cc: #502000; --c-4a86ff: #606070;
+  --c-ffffff: #141414;
+  /* Tanks */
+  --c-735c2e: #bb8811; --c-2e7348: #95b1c9; --c-2e3973: #102080; --c-734e2e: #524f4b; --c-736a2e: #abaf8f;
+  /* Sky, sea, ground */
+  --c-0b1322: #cadaf0; --c-2b4a85: #6787c2; --c-274378: #7492c8; --c-223b6a: #839ecf; --c-1e345d: #91aad5;
+  --c-140e07: #ecdcc4; --c-6e4d26: #a58b6c; --c-634522: #ae9577; --c-583e1e: #b69e81; --c-4d361b: #bfa98d;
+  --c-9a6a34: #a98450;
+  /* Ascent picture */
+  --c-1c2537: #d9e3f4; --c-1e283f: #cad8ef; --c-202d48: #b9cbe9; --c-253b66: #8faad8; --c-1e283d: #cad8ef;
+  --c-2a2a2e: #cccccc;
+  /* Power picture */
+  --c-1d4a30: #99b8b1; --c-2f7a4c: #76a59b; --c-1c3a57: #a19b8e; --c-2f6494: #857c6a; --c-559bd6: #695d45;
+  --c-7cc4ff: #403010; --c-245c3c: #a0cfc4; --c-0e2a1b: #dff0ec;
+  /* Dock port */
+  --c-5a5a68: #b7b7b7; --c-141418: #6d6d6d; --c-2a2a32: #919191; --c-d4d4de: #2b2b2b;
+  /* Air of other bodies (in code) */
+  --c-c98a5a: #c98a5a; --c-a070e0: #8a7ae0; --c-7fc24a: #a8a030; --c-58c8c0: #58b0a8;
+  /* The same colours where they stand for something else */
+  --c-000000: #000000; --fill-000000: #161616; --line-000000: #dcdcdc; --fill-ffb000: #ffc800; --line-ffb000: #8f6000;
+  --fill-ff0000: #d63ce6; --line-4f9658: #004000; --fill-4f9658: #004000; --text-58b877: #204020; --fill-8ef0a8: #2c7d6c;
+  --fill-4d9dff: #2f7fe0; --word-e0e0e6: #ffffff; --tag-4f9658: #186b5c; --tag-3d8bff: #5b6d7a; --frame-ffb000: #c98c00;
+  --shape-000000: #f3f4f6; --box-000000: #161616; --hatch: rgba(220,220,220,.75);
+}
+
+[data-theme="light_protan"] {
+  /* Grounds */
+  --c-0b0b0d: #bbbbbb; --c-18181c: #dcdcdc; --c-27272e: #d2d2d2; --c-2c2c33: #c8c8c8;
+  /* Text */
+  --c-8ef0a8: #042e27; --c-e0e0e6: #1c1c1c; --c-a6a6ba: #545454; --c-b8b8c8: #3b3b3b; --c-7a7a8c: #606060;
+  --c-c9dccf: #ffffff; --c-6a6a78: #707070;
+  /* Lines */
+  --c-9a9aac: #616161; --c-5a5a5a: #9f9f9f; --c-4a4a4a: #828282; --c-3c3c48: #a3a3a3; --c-34343c: #aeaeae;
+  --c-2d2d34: #c5c5c5;
+  /* States */
+  --c-ffb000: #785a00; --c-ff0000: #9f00bc; --c-196338: #175f55; --c-4f9658: #225f54; --c-003c00: #b9d6cf;
+  --c-58b877: #539085; --c-1e6e2c: #6fa89c; --c-03200a: #d3e6e1;
+  /* Things with a colour of their own */
+  --c-f06ee0: #92584b; --c-f59a3c: #900000; --c-4fc3f7: #000090; --c-3d8bff: #456075; --c-86b9ee: #002070;
+  --c-4d9dff: #306060; --c-ff7a8a: #804070; --c-c8a0ff: #302040;
+  /* Flight markers */
+  --c-bfea00: #303000; --c-bb44ff: #905060; --c-33ccff: #000080; --c-ff55cc: #92584b; --c-4a86ff: #283e54;
+  --c-ffffff: #141414;
+  /* Tanks */
+  --c-735c2e: #cc8811; --c-2e7348: #85accc; --c-2e3973: #202060; --c-734e2e: #575048; --c-736a2e: #a8af94;
+  /* Sky, sea, ground */
+  --c-0b1322: #cadaf0; --c-2b4a85: #6787c2; --c-274378: #7492c8; --c-223b6a: #839ecf; --c-1e345d: #91aad5;
+  --c-140e07: #ecdcc4; --c-6e4d26: #a58b6c; --c-634522: #ae9577; --c-583e1e: #b69e81; --c-4d361b: #bfa98d;
+  --c-9a6a34: #b08d5a;
+  /* Ascent picture */
+  --c-1c2537: #d9e3f4; --c-1e283f: #cad8ef; --c-202d48: #b9cbe9; --c-253b66: #8faad8; --c-1e283d: #cad8ef;
+  --c-2a2a2e: #cccccc;
+  /* Power picture */
+  --c-1d4a30: #99b7b1; --c-2f7a4c: #76a39b; --c-1c3a57: #aea596; --c-2f6494: #94866e; --c-559bd6: #776442;
+  --c-7cc4ff: #4c3000; --c-245c3c: #a0cfc4; --c-0e2a1b: #dff0ec;
+  /* Dock port */
+  --c-5a5a68: #b7b7b7; --c-141418: #6d6d6d; --c-2a2a32: #919191; --c-d4d4de: #2b2b2b;
+  /* Air of other bodies (in code) */
+  --c-c98a5a: #c98a5a; --c-a070e0: #8a7ae0; --c-7fc24a: #a8a030; --c-58c8c0: #58b0a8;
+  /* The same colours where they stand for something else */
+  --c-000000: #000000; --fill-000000: #161616; --line-000000: #dcdcdc; --fill-ffb000: #ffd000; --line-ffb000: #8a6600;
+  --fill-ff0000: #e060f0; --line-4f9658: #304020; --fill-4f9658: #304020; --text-58b877: #204020; --fill-8ef0a8: #2c7a6c;
+  --fill-4d9dff: #2f7fe0; --word-e0e0e6: #ffffff; --tag-4f9658: #175f55; --tag-3d8bff: #4b6980; --frame-ffb000: #cc9200;
+  --shape-000000: #f3f4f6; --box-000000: #161616; --hatch: rgba(220,220,220,.75);
+}
+
+[data-theme="light_tritan"] {
+  /* Grounds */
+  --c-0b0b0d: #bbbbbb; --c-18181c: #dcdcdc; --c-27272e: #d2d2d2; --c-2c2c33: #c8c8c8;
+  /* Text */
+  --c-8ef0a8: #0a5340; --c-e0e0e6: #1c1c1c; --c-a6a6ba: #484848; --c-b8b8c8: #3b3b3b; --c-7a7a8c: #606060;
+  --c-c9dccf: #ffffff; --c-6a6a78: #707070;
+  /* Lines */
+  --c-9a9aac: #616161; --c-5a5a5a: #9f9f9f; --c-4a4a4a: #828282; --c-3c3c48: #a3a3a3; --c-34343c: #aeaeae;
+  --c-2d2d34: #c5c5c5;
+  /* States */
+  --c-ffb000: #6b5a00; --c-ff0000: #a60000; --c-196338: #17705c; --c-4f9658: #1d6454; --c-003c00: #b9d6cf;
+  --c-58b877: #4c9080; --c-1e6e2c: #6fa89c; --c-03200a: #d3e6e1;
+  /* Things with a colour of their own */
+  --c-f06ee0: #ac019d; --c-f59a3c: #405000; --c-4fc3f7: #0040c0; --c-3d8bff: #7639c7; --c-86b9ee: #9c1eae;
+  --c-4d9dff: #600050; --c-ff7a8a: #403020; --c-c8a0ff: #713fc2;
+  /* Flight markers */
+  --c-bfea00: #506020; --c-bb44ff: #732dc1; --c-33ccff: #1146c9; --c-ff55cc: #ac019d; --c-4a86ff: #692e00;
+  --c-ffffff: #141414;
+  /* Tanks */
+  --c-735c2e: #c88474; --c-2e7348: #3eb7a9; --c-2e3973: #385e82; --c-734e2e: #7a403d; --c-736a2e: #a09fa0;
+  /* Sky, sea, ground */
+  --c-0b1322: #cadaf0; --c-2b4a85: #6787c2; --c-274378: #7492c8; --c-223b6a: #839ecf; --c-1e345d: #91aad5;
+  --c-140e07: #f0d6cc; --c-6e4d26: #b57f72; --c-634522: #bc897d; --c-583e1e: #c39488; --c-4d361b: #cb9f93;
+  --c-9a6a34: #b5705c;
+  /* Ascent picture */
+  --c-1c2537: #d9e3f4; --c-1e283f: #cad8ef; --c-202d48: #b9cbe9; --c-253b66: #8faad8; --c-1e283d: #cad8ef;
+  --c-2a2a2e: #cccccc;
+  /* Power picture */
+  --c-1d4a30: #96b7af; --c-2f7a4c: #71a398; --c-1c3a57: #afa6ca; --c-2f6494: #988ac0; --c-559bd6: #806db7;
+  --c-7cc4ff: #664eac; --c-245c3c: #a0cfc4; --c-0e2a1b: #dff0ec;
+  /* Dock port */
+  --c-5a5a68: #b7b7b7; --c-141418: #6d6d6d; --c-2a2a32: #919191; --c-d4d4de: #2b2b2b;
+  /* Air of other bodies (in code) */
+  --c-c98a5a: #c98a5a; --c-a070e0: #9a7ae0; --c-7fc24a: #a8a040; --c-58c8c0: #58b0a8;
+  /* The same colours where they stand for something else */
+  --c-000000: #000000; --fill-000000: #161616; --line-000000: #dcdcdc; --fill-ffb000: #ffb84a; --line-ffb000: #8a6a00;
+  --fill-ff0000: #ff3b30; --line-4f9658: #0a6b54; --fill-4f9658: #0a6b54; --text-58b877: #276a5d; --fill-8ef0a8: #237a66;
+  --fill-4d9dff: #2f9fb0; --word-e0e0e6: #ffffff; --tag-4f9658: #17705c; --tag-3d8bff: #803ed7; --frame-ffb000: #cc8a00;
+  --shape-000000: #f3f4f6; --box-000000: #161616; --hatch: rgba(220,220,220,.75);
+}
+
+[data-theme="light"] [data-paint~="box"] {
+  /* Grounds */
+  --c-0b0b0d: #0b0b0d; --c-18181c: #18181c; --c-27272e: #27272e; --c-2c2c33: #2c2c33;
+  /* Text */
+  --c-8ef0a8: #8ef0a8; --c-e0e0e6: #e0e0e6; --c-a6a6ba: #a6a6ba; --c-b8b8c8: #b8b8c8; --c-7a7a8c: #7a7a8c;
+  --c-c9dccf: #c9dccf; --c-6a6a78: #6a6a78;
+  /* Lines */
+  --c-9a9aac: #9a9aac; --c-5a5a5a: #5a5a5a; --c-4a4a4a: #4a4a4a; --c-3c3c48: #3c3c48; --c-34343c: #34343c;
+  --c-2d2d34: #2d2d34;
+  /* States */
+  --c-ffb000: #ffb000; --c-ff0000: #ff5a4f; --c-196338: #196338; --c-4f9658: #4f9658; --c-003c00: #003c00;
+  --c-58b877: #58b877; --c-1e6e2c: #1e6e2c; --c-03200a: #03200a;
+  /* Things with a colour of their own */
+  --c-f06ee0: #f06ee0; --c-f59a3c: #f59a3c; --c-4fc3f7: #4fc3f7; --c-3d8bff: #3d8bff; --c-86b9ee: #86b9ee;
+  --c-4d9dff: #4d9dff; --c-ff7a8a: #ff7a8a; --c-c8a0ff: #c8a0ff;
+  /* Flight markers */
+  --c-bfea00: #bfea00; --c-bb44ff: #bb44ff; --c-33ccff: #33ccff; --c-ff55cc: #ff55cc; --c-4a86ff: #4a86ff;
+  --c-ffffff: #ffffff;
+  /* Tanks */
+  --c-735c2e: #735c2e; --c-2e7348: #2e7348; --c-2e3973: #2e3973; --c-734e2e: #734e2e; --c-736a2e: #736a2e;
+  /* Sky, sea, ground */
+  --c-0b1322: #0b1322; --c-2b4a85: #2b4a85; --c-274378: #274378; --c-223b6a: #223b6a; --c-1e345d: #1e345d;
+  --c-140e07: #140e07; --c-6e4d26: #6e4d26; --c-634522: #634522; --c-583e1e: #583e1e; --c-4d361b: #4d361b;
+  --c-9a6a34: #9a6a34;
+  /* Ascent picture */
+  --c-1c2537: #1c2537; --c-1e283f: #1e283f; --c-202d48: #202d48; --c-253b66: #253b66; --c-1e283d: #1e283d;
+  --c-2a2a2e: #2a2a2e;
+  /* Power picture */
+  --c-1d4a30: #1d4a30; --c-2f7a4c: #2f7a4c; --c-1c3a57: #1c3a57; --c-2f6494: #2f6494; --c-559bd6: #559bd6;
+  --c-7cc4ff: #7cc4ff; --c-245c3c: #245c3c; --c-0e2a1b: #0e2a1b;
+  /* Dock port */
+  --c-5a5a68: #5a5a68; --c-141418: #141418; --c-2a2a32: #2a2a32; --c-d4d4de: #d4d4de;
+  /* Air of other bodies (in code) */
+  --c-c98a5a: #c98a5a; --c-a070e0: #a070e0; --c-7fc24a: #7fc24a; --c-58c8c0: #58c8c0;
+  /* The same colours where they stand for something else */
+  --c-000000: #000000; --fill-000000: #000000; --line-000000: #000000; --fill-ffb000: #ffb000; --line-ffb000: #ffb000;
+  --fill-ff0000: #ff5a4f; --line-4f9658: #4f9658; --fill-4f9658: #4f9658; --text-58b877: #58b877; --fill-8ef0a8: #8ef0a8;
+  --fill-4d9dff: #4d9dff; --word-e0e0e6: #e0e0e6; --tag-4f9658: #4f9658; --tag-3d8bff: #3d8bff; --hatch: none;
+}

@@ -1,0 +1,208 @@
+/* The page around the drawing: typeface, background, drawing fills the window.
+   Needs the two .ttf files in fonts/. Colours, places and sizes of the pieces live in the drawing, not here. */
+
+
+/* Maps the name 'DejaVu Sans Mono' in the drawing to the font files, so nothing has to be installed.
+   The name must match the drawing letter for letter. The drawing has no italics. */
+@font-face {
+  font-family: "DejaVu Sans Mono";
+  font-weight: 400;
+  font-style: normal;
+  src: url("fonts/DejaVuSansMono.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "DejaVu Sans Mono";
+  font-weight: 700;
+  font-style: normal;
+  src: url("fonts/DejaVuSansMono-Bold.ttf") format("truetype");
+}
+
+
+/* Full window, no margin, no scroll bars: the drawing has to reach all four edges.
+   #0b0b0d is the screen colour of the drawing, so the part of the window it does not cover blends in. */
+html,
+body,
+#screen {
+  height: 100%;
+  margin: 0;
+}
+
+/* Dim of SETUP: monitor.js sets --kfd-dim, 1 = as drawn, and the whole page fades into the black behind it. */
+html {
+  background: #000000;
+  /* No zoom at a double tap: fullscreen.js takes it for full screen. */
+  touch-action: manipulation;
+}
+
+body {
+  /* The first line is for a browser that does not know var(). */
+  background: #0b0b0d;
+  background: var(--c-0b0b0d, #0b0b0d);
+  overflow: hidden;
+  opacity: var(--kfd-dim, 1);
+}
+
+
+/* The drawing is 1920 x 1080 units and keeps its shape: fullscreen on a 1920 x 1080 monitor one unit is one pixel.
+   display: block, because the browser leaves room under an inline SVG for the tails of letters.
+   Pixel shift of SETUP: monitor.js sets --kfd-shift to where the picture stands, right and down of its place. */
+#screen svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  translate: var(--kfd-shift, 0px 0px);
+}
+
+
+/* The line main.js shows when the drawing did not load. 20 px is the label size in the drawing. */
+#screen .problem {
+  margin: 0;
+  padding: 24px;
+  color: var(--c-ffffff, #ffffff);
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 20px;
+}
+
+
+/* The message on a browser that is too old, shown by the script in index.html.
+   Plain colours and no var(): such a browser may not know it. */
+#too-old {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 640px;
+  margin: -150px 0 0 -320px;
+  color: #e0e0e6;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 20px;
+  line-height: 30px;
+  text-align: center;
+}
+
+#too-old h1 {
+  margin: 0 0 24px;
+  font-size: 20px;
+}
+
+#too-old .cue {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #000000;
+  border: 3px solid #ffb000;
+}
+
+#too-old .cue b {
+  color: #ffb000;
+}
+
+#too-old p {
+  margin: 0 0 12px;
+}
+
+#too-old .more {
+  color: #a6a6ba;
+}
+
+
+/* binder.js cuts a bar or tank fill to its level with clip-path. This lets the cut glide over one update:
+   main.js sets --kfd-glide to the time between two updates. */
+#screen [data-prop="level"] {
+  transition: clip-path var(--kfd-glide) linear;
+}
+
+
+/* binder.js moves a pointer along its scale with translate. The same glide as the levels. */
+#screen [data-prop="slide"] {
+  transition: translate var(--kfd-glide) linear;
+}
+
+
+#screen [data-button],
+#screen [data-pane],
+#screen [data-expand],
+#screen [data-shrink],
+#screen [data-entry],
+#screen [data-preset],
+#screen [data-log],
+#screen [data-aim],
+#screen [data-aimmode],
+#screen [data-invert],
+#screen [data-node],
+#screen [data-plan],
+#screen [data-power],
+#screen [data-land],
+#screen [data-xfer],
+#screen [data-reentry],
+#screen [data-track],
+#screen [data-sci],
+#screen [data-setup],
+#screen [data-layout],
+#screen [data-close],
+#screen [data-status="scroll"],
+#screen [data-status="crew-scroll"],
+#screen [data-status="broken-up"],
+#screen [data-status="broken-down"] {
+  cursor: pointer;
+}
+
+
+/* A double click on a button would otherwise mark its text. */
+#screen svg {
+  user-select: none;
+}
+
+
+/* The two full screen buttons of fullscreen.js. They lie on the page, not in the drawing: the margin is outside it.
+   Their colours are those of a key, and like a key they keep them in every theme. */
+[data-fullscreen] {
+  position: fixed;
+  cursor: pointer;
+  user-select: none;
+  fill: none;
+}
+
+[data-fullscreen="middle"] {
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
+
+[data-fullscreen="middle"] rect {
+  fill: #000000;
+  stroke: #4f9658;
+  stroke-width: 3px;
+}
+
+[data-fullscreen="middle"] path {
+  stroke: #8ef0a8;
+  stroke-width: 4px;
+}
+
+[data-fullscreen="middle"] text {
+  fill: #e0e0e6;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 18px;
+  text-anchor: middle;
+}
+
+[data-fullscreen="middle"]:hover rect {
+  stroke: #8ef0a8;
+}
+
+/* 30 px of brackets with 7 px round them, the room for a finger. fullscreen.js has the same two numbers. */
+[data-fullscreen="margin"] {
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+}
+
+[data-fullscreen="margin"] path {
+  stroke: #6a6a78;
+  stroke-width: 3px;
+}
+
+[data-fullscreen="margin"]:hover path {
+  stroke: #8ef0a8;
+}
