@@ -70,7 +70,7 @@ I have only tested the mod on Windows, so I would really like some feedback from
 
 1. Install Telemachus Reborn and ModuleManager. CKAN has both.
 2. Download the zip from [Releases](https://github.com/OrbitOpah/KerbalFlightDirector/releases).
-3. Copy the GameData folder from the zip into your KSP folder. The Source folder is only for reading.
+3. Copy the GameData folder from the zip into your KSP folder.
 
 The page of the mod is installed inside the Telemachus folder. If you delete that folder to update Telemachus Reborn by hand, install this mod again after it.
 
