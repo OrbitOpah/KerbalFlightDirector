@@ -221,30 +221,9 @@ namespace KerbalFlightDirector
             ForgetEntryTable();
         }
 
-        // The numbers for the ENTRY window, stored in KfdKeys as the one text of kfdp.entry:
+        // Stores the text of kfdp.entry, in the order of ui/packs.js. An empty field = no data.
         // table;radius;climb;along;spinUp;spinAlong;spinAcross;mass;drogue;drogueSafe;main;mainSafe;since;entrySpeed;entryAngle;
-        // siteUp;siteAlong;siteAcross;parts;site;seps;judged;judgedMass;lead;chuteLimits;leadEngine. The same order is in
-        // ui/packs.js.
-        // An empty field = no data.
-        // table: the number at the head of kfdp.entry.table as it stands, empty while none is made.
-        // radius in m: the mass centre from the body's centre. climb, along in m/s: the orbital velocity, up and along the
-        // ground. mass in t. spinUp, spinAlong, spinAcross in rad/s: the body's turn, in the axes up, along (the flat part of
-        // the velocity) and across (up x along). Every direction in this pack is given in those three axes.
-        // drogue, main: 0 = none left to open, 1 = stowed, 2 = armed, 3 = open. drogueSafe, mainSafe: the game's verdict on
-        // those stowed or armed, the worst of them: 0 = safe, 1 = risky, 2 = unsafe. Empty with none stowed or armed.
-        // since in rad: how far round the body's centre the vessel is from where it came into the air. entrySpeed in m/s and
-        // entryAngle in degrees above the horizon: its orbital velocity there. Empty when it was not seen coming in.
-        // siteUp, siteAlong, siteAcross: the direction from the body's centre to the target that stands on its ground, length
-        // 1. site: its name. Empty without one.
-        // parts: skin:core:ablator for every part of the table, in its order, a comma between two: its two temperatures in
-        // K, and the ablator it holds in units, empty on a part that loses none. A part that is gone leaves an empty entry.
-        // seps: the separations still to come that the table can be made for, ENTRY_SEPS_MOST at the most. judged: the vessel
-        // the table that stands is for, 0 = as it is, 1 or 2 = as after that many of them. judgedMass in t: that vessel's
-        // mass, empty for the vessel as it is. lead: the name of the part that leads its fall.
-        // chuteLimits: safe:base:power:scale:fade for the drogues, a comma, the same for the mains, an empty entry with none
-        // stowed or armed. safe in K: up to this temperature of the flow the game calls that kind safe. The other four:
-        // machHeatMultBase, machHeatMultPow, machHeatMultScalar and machHeatDensityFadeoutMult of ModuleParachute.
-        // leadEngine: 1 = the part that leads the fall has an engine in it, 0 = it has none. Empty while no table stands.
+        // siteUp;siteAlong;siteAcross;parts;site;seps;judged;judgedMass;lead;chuteLimits;leadEngine.
         void ReadEntry()
         {
             // Its own try/catch, for the reason ReadAscent has one.
@@ -283,7 +262,8 @@ namespace KerbalFlightDirector
             }
         }
 
-        // Fields 2 to 8 of kfdp.entry: where the vessel is and how it moves, and the body's turn. Sets the three axes.
+        // Fields 2 to 8 of kfdp.entry. Sets the three axes every direction of the pack is given in: up, along (the flat part of
+        // the orbital velocity) and across (up x along).
         void WriteMotion(StringBuilder text, CelestialBody here)
         {
             Vector3d from = vessel.CoMD - here.position;
@@ -309,16 +289,17 @@ namespace KerbalFlightDirector
             }
             axisAcross = Vector3d.Cross(axisUp, axisAlong);
 
-            text.Append(';').Append(Fixed(radius, 1));
-            text.Append(';').Append(Fixed(climb, 2));
-            text.Append(';').Append(Fixed(along, 2));
-            text.Append(';').Append(Digits(Vector3d.Dot(spin, axisUp)));
+            text.Append(';').Append(Fixed(radius, 1));  // m, the mass centre from the body's centre
+            text.Append(';').Append(Fixed(climb, 2));  // m/s, the orbital velocity up
+            text.Append(';').Append(Fixed(along, 2));  // m/s, the orbital velocity along the ground
+            text.Append(';').Append(Digits(Vector3d.Dot(spin, axisUp)));  // rad/s, the body's turn in the three axes
             text.Append(';').Append(Digits(Vector3d.Dot(spin, axisAlong)));
             text.Append(';').Append(Digits(Vector3d.Dot(spin, axisAcross)));
-            text.Append(';').Append(Fixed(vessel.totalMass, 3));
+            text.Append(';').Append(Fixed(vessel.totalMass, 3));  // t
         }
 
-        // Fields 13 to 15 of kfdp.entry: how far the vessel is from where it came into the air, and how it came in.
+        // Fields 13 to 15 of kfdp.entry: how far the vessel is from where it came into the air, and how it came in. Empty when it was
+        // not seen coming in.
         void WriteCameIn(StringBuilder text, CelestialBody here)
         {
             if (!cameIn)
@@ -333,12 +314,12 @@ namespace KerbalFlightDirector
             double rate = spin.magnitude;
             if (rate > 0.0) there = Turned(there, spin / rate, -rate * (Planetarium.GetUniversalTime() - entryUt));
             double cosine = Vector3d.Dot(there.normalized, axisUp);
-            text.Append(';').Append(Digits(Math.Acos(Math.Max(-1.0, Math.Min(1.0, cosine)))));
+            text.Append(';').Append(Digits(Math.Acos(Math.Max(-1.0, Math.Min(1.0, cosine)))));  // rad round the body
             text.Append(';').Append(Fixed(entrySpeed, 1)).Append(';').Append(Fixed(entryAngle, 3));
         }
 
-        // Fields 16 to 18 of kfdp.entry: the target that stands on the ground of this body, as ReadLand takes its site.
-        // Keeps its name for WriteParts.
+        // Fields 16 to 18 of kfdp.entry: the direction, length 1, from the body's centre to the target that stands on its ground,
+        // as ReadLand takes its site. Empty without one. Keeps its name for WriteParts.
         void WriteSiteOnGround(StringBuilder text, CelestialBody here)
         {
             siteName = "";
@@ -360,7 +341,7 @@ namespace KerbalFlightDirector
             siteName = PackSafe(there.vesselName ?? "");
         }
 
-        // Fields 9 to 12 of kfdp.entry: each kind of chute, and the game's verdict on it.
+        // Fields 9 to 12 of kfdp.entry: each kind of chute, and the game's verdict on those stowed or armed, the worst of them.
         void WriteChutes(StringBuilder text)
         {
             for (int kind = 0; kind < 2; kind++)
@@ -397,10 +378,11 @@ namespace KerbalFlightDirector
                     chuteLast[kind] = chute;
                     chuteSafeK[kind] = safeK;
                 }
+                // 0 = none left to open, 1 = stowed, 2 = armed, 3 = open.
                 int now = armed > 0 ? 2 : stowed > 0 ? 1 : open > 0 ? 3 : 0;
                 text.Append(';').Append(now.ToString(CultureInfo.InvariantCulture));
                 text.Append(';');
-                if (worst >= 0) text.Append(worst.ToString(CultureInfo.InvariantCulture));
+                if (worst >= 0) text.Append(worst.ToString(CultureInfo.InvariantCulture));  // 0 = safe, 1 = risky, 2 = unsafe
             }
         }
 
@@ -412,7 +394,8 @@ namespace KerbalFlightDirector
             return type != null && type.name != null && type.name.IndexOf("drogue", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
-        // Fields 19 and 20 of kfdp.entry: the parts of the table as they are now, and the name of the target.
+        // Fields 19 and 20 of kfdp.entry: skin:core:ablator for every part of the table, in its order, then the name of the target.
+        // The temperatures in K, the ablator in units, empty on a part that loses none. A part that is gone leaves an empty entry.
         void WriteParts(StringBuilder text)
         {
             text.Append(';');
@@ -446,6 +429,8 @@ namespace KerbalFlightDirector
             text.Append(';');
             if (tableText != null) text.Append(tableLead);
             text.Append(';');
+            // The drogues, then the mains: up to which temperature of the flow in K the game calls them safe, and the four numbers of
+            // the chute that go into that temperature. Empty = none stowed or armed.
             for (int kind = 0; kind < 2; kind++)
             {
                 if (kind > 0) text.Append(',');
@@ -982,21 +967,8 @@ namespace KerbalFlightDirector
             return node != null && node.attachedPart != null && !piece.Contains(node.attachedPart);
         }
 
-        // The table of kfdp.entry.table without the number at its head:
-        // body;gm;radius;top;step;soi;index;air;physics;reynolds;dragMachs;drag;heatMachs;parts. The same order is in
-        // entryTable of ui/packs.js. Lists have a comma between two entries and a colon between the fields of one.
-        // body: its name. gm in m3/s2. radius, top (the height of its air, 0 without), step (between two air samples) and
-        // soi in m. index: the adiabatic index of its air.
-        // air: density:temperature:sound per sample from sea level to the top, in kg/m3, K and m/s.
-        // physics: the game's thermal numbers, in the order WritePhysics writes them.
-        // reynolds: x:y, the game's drag multiplier y at density x speed = x.
-        // dragMachs, drag: the vessel's drag area in m2 at each of those Mach numbers, the game's two multipliers in it.
-        // heatMachs: the three Mach numbers a part's five flow numbers are given at.
-        // parts: id:title:skinMax:skinMass:coreMass:area:convect:emit:conduct:lossRate:lossExp:lossFrom:lossHeat:lossMost,
-        // then exposed:dragCoeff:areaShare:tempShare:coeffShare for each heat Mach. id: the part's flight id. skinMax in
-        // K. skinMass, coreMass in kJ/K. area: the radiative area in m2. convect, emit: the part's two heat constants.
-        // conduct: its conductivity times its skin-to-core multiplier. lossRate in units/s, lossExp in K, lossFrom in K,
-        // lossHeat in kJ per unit, lossMost in units: its ablator, empty without. exposed in m2.
+        // The table of kfdp.entry.table behind its number, in the order of entryTable in ui/packs.js:
+        // body;gm;radius;top;step;soi;index;air;physics;reynolds;dragMachs;drag;heatMachs;parts.
         string EntryTableText(CelestialBody here, List<EntryPart> named)
         {
             CultureInfo plain = CultureInfo.InvariantCulture;
@@ -1005,10 +977,12 @@ namespace KerbalFlightDirector
             double top = here.atmosphere ? here.atmosphereDepth : 0.0;
             int steps = top > 0.0 ? Math.Min(AIR_STEPS_MAX, (int)Math.Ceiling(top / AIR_STEP_M)) : 0;
             double step = steps > 0 ? top / steps : 0.0;
+            // gm in m3/s2, radius, top, step and soi in m. top 0 = no air.
             text.Append(PackSafe(here.bodyName)).Append(';').Append(Digits(here.gravParameter)).Append(';').Append(Fixed(here.Radius, 0));
             text.Append(';').Append(Fixed(top, 0)).Append(';').Append(Digits(step)).Append(';').Append(Digits(here.sphereOfInfluence));
             text.Append(';').Append(Digits(here.atmosphereAdiabaticIndex)).Append(';');
 
+            // density:temperature:sound per step from sea level to the top, in kg/m3, K and m/s.
             double sound = 0.0;
             for (int i = 0; steps > 0 && i <= steps; i++)
             {
@@ -1025,6 +999,7 @@ namespace KerbalFlightDirector
             text.Append(';');
             WritePhysics(text, here);
             text.Append(';');
+            // x:y = the game's drag multiplier y at density x speed = x.
             FloatCurve reynolds = PhysicsGlobals.DragCurvePseudoReynolds;
             for (int i = 0; i < REYNOLDS_AT.Length; i++)
             {
@@ -1058,14 +1033,8 @@ namespace KerbalFlightDirector
             return text.ToString();
         }
 
-        // The physics of the table, a comma between two: 0 to 5 the shock temperature (the Newtonian factor, the Mach scalar
-        // and its velocity exponent, the Mach numbers the two are blended between, the exponent of that blend), 6 the game's
-        // re-entry heat setting times the body's shock multiplier, 7 to 10 the Newtonian convection (density exponent, base,
-        // total, velocity exponent), 11 to 13 the Mach convection (factor, density exponent, velocity exponent), 14 the
-        // body's convection multiplier, 15 to 17 the turbulent convection (start, end, multiplier), 18 to 20 the convection
-        // area (its floor, and the Mach numbers it shrinks between), 21 the temperature of space in K, 22 kW/m2/K4 a skin
-        // radiates, 23 the share of the convection the game lets into a skin, 24 kW/m2/K a skin of conductivity 1 passes on
-        // to its part. 22 to 24 are 0 where the game has that kind of heat switched off.
+        // The game's thermal numbers, a comma between two, in the order of PHYSICS_FIELDS in ui/packs.js. The last three are 0 where
+        // the game has that kind of heat switched off.
         static void WritePhysics(StringBuilder text, CelestialBody here)
         {
             double eased = PhysicsGlobals.ThermalConvergenceFactor;
@@ -1083,10 +1052,12 @@ namespace KerbalFlightDirector
                 PhysicsGlobals.TurbulentConvectionStart, PhysicsGlobals.TurbulentConvectionEnd,
                 PhysicsGlobals.TurbulentConvectionMult, PhysicsGlobals.FullConvectionAreaMin,
                 PhysicsGlobals.FullToCrossSectionLerpStart, PhysicsGlobals.FullToCrossSectionLerpEnd,
-                PhysicsGlobals.SpaceTemperature,
+                PhysicsGlobals.SpaceTemperature,  // K
+                // What a skin radiates, kW/m2/K4.
                 PhysicsGlobals.ThermalRadiationEnabled
                     ? PhysicsGlobals.StefanBoltzmanConstant * PhysicsGlobals.RadiationFactor * 0.001 : 0.0,
-                PhysicsGlobals.ThermalConvectionEnabled ? eased : 0.0,
+                PhysicsGlobals.ThermalConvectionEnabled ? eased : 0.0,  // the share of the convection the game lets into a skin
+                // What a skin of conductivity 1 passes on to its part, kW/m2/K.
                 PhysicsGlobals.ThermalConductionEnabled
                     ? PhysicsGlobals.ConductionFactor * 10.0 * 0.5 * PhysicsGlobals.SkinInternalConductionFactor * eased : 0.0,
             };
@@ -1097,12 +1068,13 @@ namespace KerbalFlightDirector
             }
         }
 
-        // One part of the table, in the field order EntryTableText names.
+        // One part of the table, in the order of PART_FIELDS in ui/packs.js, then once per heat Mach in that of FLOW_FIELDS. The units
+        // are at the fields of EntryPart.
         static void WriteTablePart(StringBuilder text, EntryPart one)
         {
             Part part = one.part;
             text.Append(part.flightID.ToString(CultureInfo.InvariantCulture)).Append(':').Append(one.title);
-            text.Append(':').Append(Fixed(part.skinMaxTemp, 0));
+            text.Append(':').Append(Fixed(part.skinMaxTemp, 0));  // K
             text.Append(':').Append(Digits(one.skinMass));
             text.Append(':').Append(Digits(one.coreMass));
             text.Append(':').Append(Digits(one.area));
@@ -1111,15 +1083,15 @@ namespace KerbalFlightDirector
             text.Append(':').Append(Digits(one.conduct));
             if (one.ablative != null)
             {
-                text.Append(':').Append(Digits(one.ablator.lossConst * one.ablative.maxAmount));
-                text.Append(':').Append(Digits(one.ablator.lossExp));
-                text.Append(':').Append(Digits(one.ablator.ablationTempThresh));
+                text.Append(':').Append(Digits(one.ablator.lossConst * one.ablative.maxAmount));  // units/s
+                text.Append(':').Append(Digits(one.ablator.lossExp));  // K
+                text.Append(':').Append(Digits(one.ablator.ablationTempThresh));  // K
                 text.Append(':').Append(Digits(one.lossHeat));
-                text.Append(':').Append(Digits(one.ablative.maxAmount));
+                text.Append(':').Append(Digits(one.ablative.maxAmount));  // units
             }
             else
             {
-                text.Append(":::::");
+                text.Append(":::::");  // it loses no ablator
             }
             for (int i = 0; i < HEAT_SAMPLES; i++)
             {

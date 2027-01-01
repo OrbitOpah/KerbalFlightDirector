@@ -571,31 +571,8 @@ namespace KerbalFlightDirector
             return true;
         }
 
-        // The pack, the log and the lists of the STATUS window, stored in KfdKeys as the texts of kfdp.status,
-        // kfdp.status.log and kfdp.status.lists.
-        // kfdp.status: parts;saved;log;lists;near;nearest. An empty field = no data.
-        // parts: how many parts the vessel has. saved: the game time of the newest save in the log, in whole s.
-        // log, lists: the numbers at the head of kfdp.status.log and of kfdp.status.lists. The page asks for each of those
-        // long texts only when its number is new.
-        // near: how many vessels are nearby. nearest: name:m for the NEAREST_SENT nearest of them, the nearest first, a
-        // comma between two. m: how far it is, in whole m.
-        // kfdp.status.log: number;lines. A line is ut:what:name:count, a comma between two, the newest first, 200 at
-        // most: the vessel's own lines and the game's. ut: the game time in whole s. name: the part, vessel, body or
-        // kerbal it is about, empty = none. count: how many of the same happened in that moment. what is one of:
-        // stage (name: the stage counter), liftoff (name: where from, by the game's name), air.out, air.in, suborbital,
-        // orbit, escape, landed, splashed, soi.in, soi.out, dock, undock, lost.ground, lost.part, lost.heat, lost.water,
-        // lost.pressure, lost.g, broken, crew.eva, crew.board, crew.moved, crew.lost, link.lost, link.back (name: the first
-        // relay, empty = direct), ctrl.partial, ctrl.none (name: signal = the link is down too), engine.out, power.empty,
-        // alarm, career.done, career.met, career.first, save.quick, save.auto, load.quick, load.revert.
-        // kfdp.status.lists: number;comm;home;relays;station;sas;crew;broken;keys.
-        // comm: 1 = the game runs CommNet, 0 = it is switched off in the game's settings. home: 1 = the vessel has a path
-        // home, 0 = none, empty = it has no connection. relays: the relays of that path by name, from the vessel on, a
-        // comma between two, empty = none. station: the ground station the path ends at. sas: a digit per mode of
-        // SAS_MODES, 1 = the vessel can hold it. crew: name:level:job:part for every kerbal aboard, level 0 to 5.
-        // broken: kind:part for every broken part, kind = panel, antenna, radiator, wheel or leg, empty = another kind.
-        // keys: key:count:name for every name of action on a key, key = a name of KEY_NAMES, count = how many actions
-        // of that name the key fires.
-        // The page splits the pack, the log and the lists in ui/packs.js, and makes the words of each code in ui/logbook.js.
+        // Stores the text of kfdp.status, in the order of ui/packs.js: parts;saved;log;lists;near;nearest. And the texts of
+        // kfdp.status.log and kfdp.status.lists, which the page asks for only when their number in the pack is new.
         void ReadStatus()
         {
             // Its own try/catch, for the reason ReadAscent has one.
@@ -612,7 +589,7 @@ namespace KerbalFlightDirector
                 if (logIsNew)
                 {
                     KfdKeys.StoreStatusLog(log.Text(vessel.persistentId));
-                    statusSaved = Plain(Math.Floor(log.LastSave()));
+                    statusSaved = Plain(Math.Floor(log.LastSave()));  // s of game time
                 }
                 FollowLists();
                 int lists = listsText != null ? listsId : 0;
@@ -665,13 +642,14 @@ namespace KerbalFlightDirector
             }
         }
 
-        // The fields of kfdp.status.lists behind its number, in the order ReadStatus names. home: the vessel has a path home.
+        // The fields of kfdp.status.lists behind its number, in the order of statusLists in ui/packs.js:
+        // comm;home;relays;station;sas;crew;broken;keys. home: the vessel has a path home.
         string ListsText(CommNetVessel link, bool home)
         {
             StringBuilder text = listsBuilder;
             text.Length = 0;
             text.Append(CommNetScenario.CommNetEnabled ? '1' : '0').Append(';');
-            if (link != null) text.Append(home ? '1' : '0');
+            if (link != null) text.Append(home ? '1' : '0');  // empty = it has no connection
             text.Append(';');
             string station = home ? AppendRelays(text, link) : "";
             text.Append(';').Append(station).Append(';');
@@ -722,8 +700,8 @@ namespace KerbalFlightDirector
             return PackSafe(cut < 0 ? name : name.Substring(cut + 2));
         }
 
-        // Adds name:level:job:part for every kerbal aboard to text, with commas between. The walk over the parts is the one
-        // the game makes its own crew list with (read in the game's DLL, Vessel.RebuildCrewList).
+        // Adds name:level:job:part for every kerbal aboard to text, level 0 to 5, with commas between. The walk over the parts is
+        // the one the game makes its own crew list with (read in the game's DLL, Vessel.RebuildCrewList).
         void AppendCrew(StringBuilder text)
         {
             int from = text.Length;
@@ -849,7 +827,7 @@ namespace KerbalFlightDirector
             }
         }
 
-        // The near and nearest fields of kfdp.status: how many vessels are nearby, then name:m for the nearest of them.
+        // The near and nearest fields of kfdp.status: how many vessels are nearby, then name:m for the nearest of them, in whole m.
         // Nearby is every vessel the game has loaded.
         string NearbyText()
         {

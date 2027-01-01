@@ -12,9 +12,8 @@ namespace KerbalFlightDirector
         readonly string[] rndzFields = new string[2];
         bool saidRndzFault;
 
-        // What the RNDZ window cannot get from Telemachus, stored in KfdKeys as the one text of kfdp.rndz:
-        // targetSituation;canPlan. The target vessel's situation in the game's own word (ORBITING, LANDED ...), empty
-        // without a target or with a body as target; canPlan 1 or 0. The same order is in ui/packs.js.
+        // Stores the text of kfdp.rndz, in the order of ui/packs.js: targetSituation;canPlan. The target vessel's situation is the game's
+        // own word (ORBITING, LANDED ...), empty without a target or with a body as target.
         void ReadRndz()
         {
             // Its own try/catch, for the reason ReadAscent has one: a fault in here must not take the other keys down.

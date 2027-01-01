@@ -11,7 +11,7 @@
     <RootNamespace>KerbalFlightDirector</RootNamespace>
 
     <!-- KSPBuildTools also writes this into the DLL in the form the game reads. -->
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
 
     <!-- Every build copies the DLL to GameData\KerbalFlightDirector\Plugins in the project folder.
          That folder is linked into the game's GameData. -->

@@ -14,7 +14,8 @@ namespace KerbalFlightDirector
         enum Fires { Ignite, Separate, Fairing, Chutes, Clamps }
         const string FIRES_LETTERS = "isfcl";
 
-        // Numbers kept per stage in stageNumbers: dvNow, dvVac, twr, burn, m0, m1.
+        // Numbers kept per stage in stageNumbers: dvNow and dvVac in m/s, twr, burn in s, m0 and m1 in t. dvNow and twr: in the air the
+        // vessel is in now. m0 and m1: the vessel at the start and at the end of the stage's burn.
         const int STAGE_NUMBERS = 6;
 
         // The id of the lock the game sets and clears on Alt+L (FlightInputHandler.Update, read in Assembly-CSharp.dll).
@@ -116,20 +117,8 @@ namespace KerbalFlightDirector
             return null;
         }
 
-        // The stages, the presses of the stage key and the engines for the STAGE window, stored in KfdKeys as the one text of
-        // kfdp.stage: counter;locked;stages;presses;lit;after;falls. An empty field = none, or no data.
-        // counter: the game's stage counter. The next press fires the stage one under it, 0 = nothing is left to fire.
-        // locked: 1 while staging is locked, else 0.
-        // stages: n:dvNow:dvVac:twr:burn:m0:m1:fuel for every stage of the game's delta-v list, a comma between two, the highest
-        // number first: that is the one that burns, when one does. dvNow in m/s and twr: in the air the vessel is in now.
-        // dvVac in m/s: in vacuum. burn in s. m0 and m1 in t: the vessel at the start and at the end of the stage's burn.
-        // fuel: what the engines of the stage burn, by the game's resource names with + between two.
-        // presses: n:kinds for every press to come, the next one first. kinds has a letter for each thing the press does:
-        // i lights an engine, s separates, f throws off a fairing, c opens a chute, l lets go of the launch clamps.
-        // lit: name:count for the engines lit now. after: the same for those the game plans to burn after the next press.
-        // The strongest comes first. name: the word the part's title has in quotes, else the title.
-        // falls: kind:name:count for what falls at the next press. kind is engine, or tank, which has no name.
-        // stages, after and falls come from the game's delta-v sums and are empty while it has none.
+        // Stores the text of kfdp.stage, in the order of ui/packs.js: counter;locked;stages;presses;lit;after;falls. An empty field =
+        // none. stages, after and falls come from the game's delta-v sums and are empty while it has none.
         void ReadStage()
         {
             // Its own try/catch, for the reason ReadAscent has one.
@@ -369,12 +358,13 @@ namespace KerbalFlightDirector
             return unchecked(mark * 1000003L + value);
         }
 
-        // The text of kfdp.stage from the scratch, see ReadStage.
+        // The text of kfdp.stage from the scratch.
         string StageText()
         {
             stageText.Length = 0;
             stageText.Append(Whole(stageCounter)).Append(';').Append(stageLocked ? '1' : '0').Append(';');
 
+            // Per stage its number, its STAGE_NUMBERS numbers, then the game's names of what its engines burn with + between two.
             int fuelAt = 0;
             for (int s = 0; s < stageNs.Count; s++)
             {
@@ -390,6 +380,7 @@ namespace KerbalFlightDirector
             }
             stageText.Append(';');
 
+            // n:kinds for every press to come, the next one first.
             for (int n = pressBits.Count - 1; n >= 0; n--)
             {
                 if (n < pressBits.Count - 1) stageText.Append(',');
@@ -402,8 +393,9 @@ namespace KerbalFlightDirector
             stageText.Append(';');
             AppendTally(litEngines, "");
             stageText.Append(';');
-            AppendTally(afterEngines, "");
+            AppendTally(afterEngines, "");  // those that burn after the next press
             stageText.Append(';');
+            // What falls at the next press: engine:name:count, and tank::count.
             AppendTally(fallEngines, "engine:");
             if (fallTanks > 0)
             {

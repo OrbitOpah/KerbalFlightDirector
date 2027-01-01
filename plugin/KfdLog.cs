@@ -34,7 +34,7 @@ namespace KerbalFlightDirector
         class Line
         {
             public double ut;       // s of game time
-            public string what;     // the code of what happened. The list is at ReadStatus in plugin/KfdFlight.Status.cs
+            public string what;     // the code of what happened. ui/logbook.js has the words for each
             public string name;     // the part, vessel, body or kerbal it is about. "" = none
             public int count;       // how many of the same happened in that moment
         }
@@ -300,7 +300,7 @@ namespace KerbalFlightDirector
             return false;
         }
 
-        /// <summary>The text of kfdp.status.log for a vessel. The format is at ReadStatus in plugin/KfdFlight.Status.cs.</summary>
+        /// <summary>The text of kfdp.status.log for a vessel: number;lines, the newest line first. Written() makes a line.</summary>
         public string Text(uint vessel)
         {
             List<Line> own = Peek(vessel);

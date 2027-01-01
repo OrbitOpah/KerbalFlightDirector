@@ -82,26 +82,8 @@ namespace KerbalFlightDirector
             public int pace;
         }
 
-        // What the TRACK window cannot get from Telemachus, stored in KfdKeys as the one text of kfdp.track:
-        // ut;sunLat;sunLon;turn;ground;target;sky;places;groundId;biomeLat;biomeLon;biome. The same order is in ui/packs.js.
-        // ut: the game time of this reading in s. sunLat, sunLon: where the Sun stands overhead, in degrees, empty at the Sun
-        // itself. turn: the longitude under the direction the orbit numbers count from, in degrees. A place at an angle east
-        // of that direction, round the body's axis, has the longitude turn + angle. ground 1 or 0: the body has ground a grid
-        // can be read from. target: the id of the vessel that is the target, empty = no target, or a body.
-        // sky, places, groundId: the numbers at the heads of kfdp.track.sky, kfdp.track.places and kfdp.track.ground, empty =
-        // no such text. The page asks for each of those long texts only when its number is new.
-        // biomeLat, biomeLon, biome: the place kfdp.track.biome named, as it was named, and the game's name of the biome
-        // there, empty = the body has no biomes. All three empty = no place is named.
-        // kfdp.track.sky: number;vessels. Every vessel in flight at this body but this one, a comma between two:
-        // id:type:name:sma:ecc:inc:lan:argPe:mean:epoch. id: the game's persistent id. type: the game's VesselType as a
-        // number. The six orbit numbers and their epoch as in a patch of kfdp.plan (plugin/KfdFlight.Plan.cs).
-        // kfdp.track.places: number;places. What stands on this body, a comma between two: id:kind:name:lat:lon:biome:own.
-        // A vessel that stands or floats: its persistent id, its VesselType as kind, own empty. A waypoint the game's map
-        // shows: its navigationId as 32 hex digits, kind w, own 1 = the player's own, 0 = a contract's. lat, lon in degrees.
-        // kfdp.track.ground: number;body;south;west;rows;cols;step;heights. The grid kfdp.track.grid asked for: the name of
-        // the body, the grid's south-west corner in degrees, its cells to the north and to the east, and the degrees per
-        // cell. heights: the ground at the middle of each cell in whole m over sea level, the sea floor below 0, a comma
-        // between two, the rows from south to north and each row from west to east. An empty height = the game gave none.
+        // Stores the text of kfdp.track, in the order of ui/packs.js. An empty field = no data, or no such thing.
+        // ut;sunLat;sunLon;turn;ground;target;sky;places;groundId;biomeLat;biomeLon;biome.
         void ReadTrack()
         {
             // Its own try/catch, for the reason ReadAscent has one.
@@ -120,21 +102,23 @@ namespace KerbalFlightDirector
                 FollowBiome(here);
 
                 for (int i = 0; i < trackFields.Length; i++) trackFields[i] = "";
-                trackFields[0] = Fixed(Planetarium.GetUniversalTime(), 2);
+                trackFields[0] = Fixed(Planetarium.GetUniversalTime(), 2);  // s
                 CelestialBody sun = Planetarium.fetch != null ? Planetarium.fetch.Sun : null;
+                // Where the Sun stands overhead, in degrees.
                 if (sun != null && sun != here)
                 {
                     trackFields[1] = Spot(here.GetLatitude(sun.position, false));
                     trackFields[2] = Spot(here.GetLongitude(sun.position, false));
                 }
-                // The game's own way from an orbit to a place: true anomaly 0 of an orbit whose three angles are 0 lies along
-                // Vector3d.right, turned by Planetarium.Zup, then .xzy. Read in Assembly-CSharp.dll (Orbit.getPositionFromTrueAnomaly).
+                // The longitude under true anomaly 0 of an orbit whose three angles are 0: Vector3d.right, turned by Planetarium.Zup, then
+                // .xzy, as the game itself does it. Read in Assembly-CSharp.dll (Orbit.getPositionFromTrueAnomaly).
                 trackFields[3] = Spot(here.GetLongitude(Planetarium.Zup.WorldToLocal(Vector3d.right).xzy, true));
                 trackFields[4] = HasTerrain(here) ? "1" : "0";
                 ITargetable target = FlightGlobals.fetch.VesselTarget;
                 // A docking port answers with the vessel it sits on, a body with null, as in ReadRndz.
                 Vessel there = target != null ? target.GetVessel() : null;
                 if (there != null && there != vessel) trackFields[5] = Id(there);
+                // The page asks for a long text only when its number here is new.
                 if (skyText != null) trackFields[6] = Whole(skyId);
                 if (placesText != null) trackFields[7] = Whole(placesId);
                 if (terrainHead != null) trackFields[8] = Whole(terrainId);
@@ -236,7 +220,8 @@ namespace KerbalFlightDirector
                 situation == Vessel.Situations.PRELAUNCH;
         }
 
-        // Adds a vessel in flight to the text of kfdp.track.sky, see ReadTrack.
+        // Adds a vessel in flight to the text of kfdp.track.sky: id:type:name:sma:ecc:inc:lan:argPe:mean:epoch. The same order is in
+        // trackSky of ui/packs.js, the units are those of PatchesText in plugin/KfdFlight.Plan.cs.
         static void AppendFlying(StringBuilder text, Vessel other, Orbit orbit)
         {
             if (text.Length > 0) text.Append(',');
@@ -247,15 +232,15 @@ namespace KerbalFlightDirector
             text.Append(':').Append(Plain(orbit.epoch));
         }
 
-        // Adds a vessel that stands or floats to the text of kfdp.track.places, see ReadTrack.
+        // Adds a vessel that stands or floats to the text of kfdp.track.places. Its kind is its VesselType, its own is empty.
         static void AppendVessel(StringBuilder text, CelestialBody here, Vessel other)
         {
             string start = Id(other) + ":" + Whole((int)other.vesselType) + ":" + PackSafe(other.vesselName ?? "");
             AppendPlace(text, here, start, other.latitude, other.longitude, "");
         }
 
-        // Adds a place to the text of kfdp.track.places: start is its id:kind:name, own its last field. One without a
-        // latitude or a longitude is left out.
+        // Adds id:kind:name:lat:lon:biome:own to the text of kfdp.track.places. start: the first three. The same order is in trackPlaces
+        // of ui/packs.js. One without a latitude or a longitude is left out.
         static void AppendPlace(StringBuilder text, CelestialBody here, string start, double lat, double lon, string own)
         {
             if (IsBad(lat) || IsBad(lon)) return;
@@ -265,7 +250,8 @@ namespace KerbalFlightDirector
             text.Append(':').Append(Biome(here, lat, east)).Append(':').Append(own);
         }
 
-        // Adds the waypoints at this body that the game's map shows to the text of kfdp.track.places.
+        // Adds the waypoints at this body that the game's map shows to the text of kfdp.track.places. own: 1 = the player's own,
+        // 0 = a contract's.
         static void AppendWaypoints(StringBuilder text, CelestialBody here)
         {
             FinePrint.WaypointManager manager = FinePrint.WaypointManager.Instance();
@@ -369,8 +355,8 @@ namespace KerbalFlightDirector
             return true;
         }
 
-        // The head of the text of kfdp.track.ground for a grid, body;south;west;rows;cols;step; as ReadTrack names them. Two
-        // asks with the same head are the same grid.
+        // The head of the text of kfdp.track.ground for a grid: body;south;west;rows;cols;step; as trackGround of ui/packs.js reads it.
+        // Two asks with the same head are the same grid.
         static string TerrainHead(TerrainAsk ask)
         {
             return PackSafe(ask.body.bodyName) + ";" + Plain(ask.south) + ";" + Plain(ask.west) + ";" + Whole(ask.rows) + ";" +
@@ -463,7 +449,7 @@ namespace KerbalFlightDirector
             for (int i = 0; i < count; i++)
             {
                 if (i > 0) text.Append(',');
-                if (terrainHeights[i] != NO_HEIGHT) text.Append(Whole(terrainHeights[i]));
+                if (terrainHeights[i] != NO_HEIGHT) text.Append(Whole(terrainHeights[i]));  // m over sea level
             }
             string made = text.ToString();
             PutTerrain(terrainMaking.body, terrainMakingHead, made);

@@ -17,10 +17,8 @@ namespace KerbalFlightDirector
         readonly List<uint> oldAlarms = new List<uint>();
         bool saidXferFault;
 
-        // What the XFER window cannot get from Telemachus about the bodies, stored in KfdKeys as the one text of kfdp.xfer: bodies.
-        // The same order is in ui/packs.js. bodies: one per body, a comma between two, in the order of FlightGlobals.Bodies, which
-        // is the body number of Telemachus's b. keys (read in its source). A body is surface:pressure. surface 1 or 0: the body
-        // has ground to land on. pressure: the air at sea level in kPa, 0 without air.
+        // Stores the text of kfdp.xfer: surface:pressure per body, in the order of FlightGlobals.Bodies, which is the body number of
+        // Telemachus's b. keys (read in its source). surface 1 = ground to land on. The same order is in xferBodies of ui/packs.js.
         void ReadXfer()
         {
             // Its own try/catch, for the reason ReadAscent has one.
@@ -34,7 +32,7 @@ namespace KerbalFlightDirector
                     {
                         if (i > 0) text.Append(',');
                         // A body without air still holds a pressure, the 101.325 it was made with (read in Assembly-CSharp.dll).
-                        double pressure = bodies[i].atmosphere ? bodies[i].atmospherePressureSeaLevel : 0.0;
+                        double pressure = bodies[i].atmosphere ? bodies[i].atmospherePressureSeaLevel : 0.0;  // kPa
                         text.Append(bodies[i].hasSolidSurface ? '1' : '0').Append(':').Append(Plain(pressure));
                     }
                     xferText = text.ToString();

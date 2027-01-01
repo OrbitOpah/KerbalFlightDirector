@@ -23,6 +23,9 @@ namespace KerbalFlightDirector
         const float OPENING_LOOK = 0.25f;
         const float LOOK = 1f;
 
+        // Seconds. Long enough to read what is wrong with Telemachus and where to get it.
+        const float TROUBLE_SECONDS = 10f;
+
         readonly KfdPageWindow page = new KfdPageWindow();
         // null while there is no toolbar.
         ApplicationLauncherButton button;
@@ -74,6 +77,12 @@ namespace KerbalFlightDirector
         {
             // The game's button is a switch that stays lit when pressed. false = without a call of its own for the release.
             button.SetFalse(false);
+            if (KfdTelemachusCheck.Trouble != null)
+            {
+                ScreenMessages.PostScreenMessage(KfdTelemachusCheck.Trouble, TROUBLE_SECONDS,
+                    ScreenMessageStyle.UPPER_CENTER);
+                return;
+            }
             if (!opening) StartCoroutine(OpenPage());
         }
 

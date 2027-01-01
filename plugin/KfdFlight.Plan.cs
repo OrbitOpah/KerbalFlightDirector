@@ -18,7 +18,7 @@ namespace KerbalFlightDirector
         // Scratch for the text of kfdp.plan, kept for the reason propFields is. planText builds the nodes, then the patches.
         readonly string[] planFields = new string[4];
         readonly StringBuilder planText = new StringBuilder();
-        string planPatches = "";    // the patches of kfdp.plan as last written, see ReadPlan
+        string planPatches = "";    // the patches of kfdp.plan as last written, see PatchesText
         Orbit planSolved;           // the first node's orbit after its burn when planPatches was written. null = no node then
         int planCount;              // nodes when planPatches was written
         float nextPatchesAt;        // game time, s
@@ -27,16 +27,7 @@ namespace KerbalFlightDirector
         readonly List<ManeuverNode> planNodes = new List<ManeuverNode>();
         bool saidPlanFault;
 
-        // The flight plan for the NODE window, stored in KfdKeys as the one text of kfdp.plan: canPlan;done;nodes;patches.
-        // The same order is in ui/packs.js. Nodes and patches in the order they are flown, a comma between two.
-        // canPlan 1 or 0. done: the counter of the last kfdp.plan.set taken, empty before the first of this flight.
-        // A node is ut:radial:normal:prograde:burn:stages. ut in s of game time, the three parts of the burn in m/s,
-        // burn in s and stages as BurnTime gives them.
-        // A patch is body:gm:radius:sma:ecc:inc:lan:argPe:mean:epoch:start:end:ends:node. gm in m3/s2, radius and sma in m, sma below 0
-        // on an escape path. inc, lan and argPe in degrees, mean in radians: the mean anomaly at epoch. epoch, start and end in s
-        // of game time. ends: the game's PatchTransitionType as a number, 1 final, 2 encounter, 3 escape, 4 manoeuvre, 5 impact.
-        // node: the index of the node whose burn the patch begins with, empty for any other patch. The patch the first node sits on
-        // keeps the end it has without the node, so ends does not find that node. All read in Assembly-CSharp.dll (Orbit, PatchedConicSolver).
+        // Stores the flight plan as the text of kfdp.plan, in the order of ui/packs.js: canPlan;done;nodes;patches.
         void ReadPlan()
         {
             // Its own try/catch, for the reason ReadAscent has one: a fault in here must not take the other keys down.
@@ -73,7 +64,8 @@ namespace KerbalFlightDirector
             }
         }
 
-        // The nodes of kfdp.plan as text, see ReadPlan.
+        // The nodes of kfdp.plan in the order they are flown: ut:radial:normal:prograde:burn:stages, a comma between two. ut in s of
+        // game time, the three parts of the burn in m/s, burn and stages as BurnTime gives them.
         string NodesText(List<ManeuverNode> nodes)
         {
             planText.Length = 0;
@@ -166,7 +158,8 @@ namespace KerbalFlightDirector
             return dv / Math.Sqrt(thrust / startMass * (thrust / endMass));
         }
 
-        // The patches of kfdp.plan as text, see ReadPlan.
+        // The patches of kfdp.plan in the order they are flown: body:gm:radius:sma:ecc:inc:lan:argPe:mean:epoch:start:end:ends:node.
+        // Lengths in m, angles in degrees, times in s of game time, but gm in m3/s2 and mean in rad.
         string PatchesText(PatchedConicSolver solver, List<ManeuverNode> nodes)
         {
             // With a node the game keeps the whole plan in flightPlan. Without one that list is empty, and of the vessel's own
@@ -181,6 +174,7 @@ namespace KerbalFlightDirector
                 if (patch == null || patch.referenceBody == null) continue;
                 if (!planned && !patch.activePatch) break;
 
+                // The node whose burn the patch begins with. -1 = none, and the field is empty.
                 int nodeAt = -1;
                 for (int n = 0; n < nodes.Count; n++)
                 {
@@ -190,10 +184,13 @@ namespace KerbalFlightDirector
                 CelestialBody around = patch.referenceBody;
                 if (planText.Length > 0) planText.Append(',');
                 planText.Append(around.bodyName).Append(':').Append(Plain(around.gravParameter)).Append(':').Append(Plain(around.Radius));
+                // sma is under 0 on an escape path.
                 planText.Append(':').Append(Plain(patch.semiMajorAxis)).Append(':').Append(Plain(patch.eccentricity));
                 planText.Append(':').Append(Plain(patch.inclination)).Append(':').Append(Plain(patch.LAN));
                 planText.Append(':').Append(Plain(patch.argumentOfPeriapsis)).Append(':').Append(Plain(patch.meanAnomalyAtEpoch));
                 planText.Append(':').Append(Plain(patch.epoch)).Append(':').Append(Plain(patch.StartUT)).Append(':').Append(Plain(patch.EndUT));
+                // 1 final, 2 encounter, 3 escape, 4 manoeuvre, 5 impact. The patch the first node sits on keeps the end it has without the
+                // node, so this does not find that node. Read in Assembly-CSharp.dll (Orbit, PatchedConicSolver).
                 planText.Append(':').Append(((int)patch.patchEndTransition).ToString(CultureInfo.InvariantCulture));
                 planText.Append(':').Append(nodeAt < 0 ? "" : nodeAt.ToString(CultureInfo.InvariantCulture));
             }

@@ -136,8 +136,7 @@ namespace KerbalFlightDirector
         // No lock: a mark lost between the two is set again by the next update, 100 ms later.
         static readonly bool[] asked = new bool[GROUP_COUNT];
 
-        // Telemachus finds Commands and GetAPIHandler by reflection, by name and exact type: rename one or change a type
-        // and it refuses the registration. KSP.log then says "[KFD] Telemachus did not take my keys".
+        // Telemachus finds Commands and GetAPIHandler by name and exact type: with another name or type it refuses the plugin.
         /// <summary>Key names this plugin answers. * is a wildcard.</summary>
         public string[] Commands
         {

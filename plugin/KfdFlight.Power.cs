@@ -117,16 +117,8 @@ namespace KerbalFlightDirector
             return text.Replace(',', ' ').Replace(';', ' ').Replace(':', ' ').Replace('"', ' ').Replace('\\', ' ');
         }
 
-        // The battery, what gives and takes charge and what can be switched for the POWER window, stored in KfdKeys as the one
-        // text of kfdp.power: ut;amount;capacity;sources;loads;parts;switches;strip;vessel. The same order is in ui/packs.js.
-        // ut: the game time of this reading in s. amount and capacity: the charge in the cells that are not locked, in units.
-        // sources and loads: kind:rate for every row that has a part aboard, a comma between two. kind is a name of Kind in
-        // lower case. rate is in EC/s and counts up both ways: what a source gives, what a load takes.
-        // parts: kind:count:rate:title for every part type of a row, a comma between two. count: the parts of that type aboard.
-        // switches: kind:on:count for every row with modules that can be switched: how many are on, and how many there are.
-        // strip: arrays, then antennas, each with five counts behind colons (see AppendMovers), then auto:1 or auto:0 for
-        // AUTO ATM, commas between the three.
-        // vessel: the game's persistent id of the vessel.
+        // Stores the text of kfdp.power, in the order of ui/packs.js: ut;amount;capacity;sources;loads;parts;switches;strip;vessel.
+        // ut in s of game time, amount and capacity in units, of the cells that are not locked.
         void ReadPower()
         {
             // Its own try/catch, for the reason ReadAscent has one: a fault in here must not take the other keys down.
@@ -184,6 +176,7 @@ namespace KerbalFlightDirector
                 AppendParts();
                 powerText.Append(';');
                 AppendSwitches();
+                // The strip: the counts of AppendMovers for the arrays and the antennas, then AUTO ATM.
                 powerText.Append(";arrays");
                 AppendMovers(panels);
                 powerText.Append(",antennas");
@@ -200,6 +193,7 @@ namespace KerbalFlightDirector
         }
 
         // Adds the rows from first up to end, end not counted, that have a part aboard to powerText as kind:rate with commas between.
+        // The rate counts up both ways: what a source gives, what a load takes.
         void AppendKinds(int first, int end)
         {
             bool any = false;
@@ -224,7 +218,7 @@ namespace KerbalFlightDirector
             }
         }
 
-        // Adds the rows with modules that can be switched to powerText as kind:on:count with commas between.
+        // Adds the rows with modules that can be switched to powerText as kind:on:count, how many are on and how many there are.
         void AppendSwitches()
         {
             bool any = false;

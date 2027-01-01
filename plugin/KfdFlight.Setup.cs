@@ -47,9 +47,8 @@ namespace KerbalFlightDirector
         bool soiChanged;
         bool alarmWentOff;
 
-        // What the SETUP window cannot get from Telemachus, stored in KfdKeys as the one text of kfdp.setup:
-        // commNet;battery;soi;burn;target;alarm;minutes. commNet: 1 = the game runs CommNet. The five after it: 1 = that stop
-        // of the time warp is on, in the order of KfdKeys.Stop. minutes: those before a burn. The same order is in ui/packs.js.
+        // Stores the text of kfdp.setup, in the order of ui/packs.js: commNet;battery;soi;burn;target;alarm;minutes. The five stops of
+        // the time warp stand in the order of KfdKeys.Stop, the minutes are those before a burn.
         void ReadSetup()
         {
             // Its own try/catch, for the reason ReadAscent has one: a fault in here must not take the other keys down.

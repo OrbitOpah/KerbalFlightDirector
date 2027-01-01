@@ -18,10 +18,8 @@ namespace KerbalFlightDirector
         bool propellantsAreOld = true;
         int ignitedMark;            // which engines were ignited when the text was built, see SumProp
 
-        // Adds up the engines and the tanks, checks the RCS and stores it all in KfdKeys as the one text of kfdp.prop:
-        // thrust;thrustMax;ignited;flameout;rcs;propellants;tanks. Both thrusts in kN, two counts, rcs 1 or 0,
-        // propellants as LiquidFuel,Oxidizer and tanks as Name:amount:capacity,Name:amount:capacity.
-        // An empty field = no data for that one.
+        // Adds up the engines and the tanks, checks the RCS and stores the text of kfdp.prop, in the order of ui/packs.js:
+        // thrust;thrustMax;ignited;flameout;rcs;propellants;tanks. An empty field = no data.
         void SumProp()
         {
             double thrust = 0;      // kN
@@ -55,11 +53,10 @@ namespace KerbalFlightDirector
                     continue;
                 }
 
-                // Full-throttle thrust here = vacuum thrust (maxThrust, kN) x thrust limiter (0 to 100) x Isp here / Isp in vacuum:
-                // atmosphereCurve gives Isp in s for a pressure in atm. Seen in the game: within 0.005 % of finalThrust on the pad.
+                // Full-throttle thrust here, kN. Seen in the game: within 0.005 % of finalThrust on the pad.
                 // FIXME: wrong for jets. Their thrust also moves with speed and air density.
                 float ispVacuum = engine.atmosphereCurve.Evaluate(0f);
-                float ispHere = engine.atmosphereCurve.Evaluate(pressureAtm);
+                float ispHere = engine.atmosphereCurve.Evaluate(pressureAtm);  // Isp in s, from a pressure in atm
                 if (ispVacuum > 0f && ispHere > 0f)
                 {
                     thrustMax += engine.maxThrust * (engine.thrustPercentage / 100f) * (ispHere / ispVacuum);

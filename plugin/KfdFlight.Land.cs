@@ -107,24 +107,9 @@ namespace KerbalFlightDirector
             }
         }
 
-        // The landing numbers for the LAND window, stored in KfdKeys as the one text of kfdp.land:
+        // Stores the text of kfdp.land, in the order of ui/packs.js. An empty field = no data.
         // height;g;ahead;vRight;vAhead;aRight;aAhead;upX;upZ;gndX;gndZ;slope;downhill;legs;legsDown;limit;tip;siteRight;siteAhead;
-        // gridRange;gridEast;gridNorth;cells. The same order is in ui/packs.js. An empty field = no data.
-        // height in m: the lowest foot over the ground under the vessel, without a leg down the lowest part. Empty at a body
-        // without ground. g in m/s2: gravity at the vessel. ahead in degrees, from north through east: where the control part's
-        // forward axis points along the ground. right is its right axis laid flat, square to ahead.
-        // vRight, vAhead in m/s and aRight, aAhead in m/s2: the vessel over the ground, along right and along ahead.
-        // upX, upZ in degrees: the local up as the vessel sees it, off its nose toward its right and toward its forward axis.
-        // gndX, gndZ: the same for the ground's normal. slope in degrees: the ground under the vessel. downhill: the bearing
-        // of its downhill side. The four are empty over water and while the ray down finds no ground.
-        // legs, legsDown: how many landing legs, and how many of them stand ready. limit in m/s: the touchdown speed the legs
-        // that are down take, without one the lowest part. tip in degrees: how far the vessel leans on its feet before it
-        // falls over, empty without three legs down. siteRight, siteAhead in m: the target that stands on the ground of this
-        // body, from the vessel along right and ahead. Empty without one.
-        // gridRange in m: the range the slope grid was made for, and it reaches that far from its centre to each side.
-        // gridEast, gridNorth in m: the grid's centre from the vessel. cells: 13 x 13 characters, the rows from south to north
-        // and west to east in a row, each the slope of one cell in whole degrees as 0-9 and then a-z, z = 35 or more.
-        // The four are empty without a grid.
+        // gridRange;gridEast;gridNorth;cells.
         void ReadLand()
         {
             // Its own try/catch, for the reason ReadAscent has one: a fault in here must not take the other keys down.
@@ -152,11 +137,11 @@ namespace KerbalFlightDirector
                 right = right.normalized;
                 Vector3d ahead = Vector3d.Cross(right, up);
 
-                landFields[1] = Fixed(here.gravParameter / (radius * radius), 3);
+                landFields[1] = Fixed(here.gravParameter / (radius * radius), 3);  // m/s2
                 // The local up in the control part's own axes: x to its right, y along the nose, z forward.
                 Vector3 upSeen = control.InverseTransformDirection(up);
-                landFields[7] = Fixed(Degrees(Math.Atan2(upSeen.x, upSeen.y)), 2);
-                landFields[8] = Fixed(Degrees(Math.Atan2(upSeen.z, upSeen.y)), 2);
+                landFields[7] = Fixed(Degrees(Math.Atan2(upSeen.x, upSeen.y)), 2);  // degrees off the nose toward the right
+                landFields[8] = Fixed(Degrees(Math.Atan2(upSeen.z, upSeen.y)), 2);  // degrees off the nose toward the front
                 if (hasFrame) WriteLandMotion(here, right, ahead, north, east);
 
                 double altitude = radius - here.Radius;     // m, the mass centre over sea level
@@ -170,11 +155,11 @@ namespace KerbalFlightDirector
                 double feetUnder = FeetUnder(com, up, control, out legCount, out down, out limit);
                 // No ground gives a height that is not a number, and Fixed makes that an empty field.
                 double height = groundUnder - feetUnder;
-                landFields[0] = Fixed(height, 1);
+                landFields[0] = Fixed(height, 1);  // m, the lowest foot over the ground
                 landFields[13] = legCount.ToString(CultureInfo.InvariantCulture);
-                landFields[14] = down.ToString(CultureInfo.InvariantCulture);
-                landFields[15] = Fixed(limit, 1);
-                landFields[16] = Fixed(legTip, 1);
+                landFields[14] = down.ToString(CultureInfo.InvariantCulture);  // the legs that stand ready
+                landFields[15] = Fixed(limit, 1);  // m/s
+                landFields[16] = Fixed(legTip, 1);  // degrees
                 if (hasFrame) WriteSite(here, com, right, ahead);
 
                 FollowGrid(here, height, radius - groundUnder);
@@ -183,7 +168,7 @@ namespace KerbalFlightDirector
                     double gridEast;
                     double gridNorth;
                     GridFromVessel(out gridEast, out gridNorth);
-                    landFields[19] = Fixed(gridMade.range, 0);
+                    landFields[19] = Fixed(gridMade.range, 0);  // m
                     landFields[20] = Fixed(gridEast, 1);
                     landFields[21] = Fixed(gridNorth, 1);
                     landFields[22] = gridCells;
@@ -206,7 +191,8 @@ namespace KerbalFlightDirector
             landSpeedAt = double.NaN;
         }
 
-        // Fills landFields 2 to 6: the bearing of ahead, then the speed and the acceleration over the ground along right and ahead.
+        // Fills landFields 2 to 6: the bearing of ahead in degrees, then the speed in m/s and the acceleration in m/s2 over the ground,
+        // each along right and along ahead.
         void WriteLandMotion(CelestialBody here, Vector3d right, Vector3d ahead, Vector3d north, Vector3d east)
         {
             landFields[2] = Fixed(Bearing(ahead, north, east), 1);
@@ -260,7 +246,8 @@ namespace KerbalFlightDirector
             return under;
         }
 
-        // Fills landFields 9 to 12 from the ground's normal: its lean as the vessel sees it, the slope and the downhill side.
+        // Fills landFields 9 to 12 from the ground's normal: its lean as the vessel sees it, the slope and the bearing of the downhill
+        // side, all in degrees. No normal leaves the four empty.
         void WriteGroundSlope(Transform control, Vector3d normal, Vector3d up, Vector3d north, Vector3d east)
         {
             if (!(normal.sqrMagnitude > 0.0)) return;
@@ -502,7 +489,8 @@ namespace KerbalFlightDirector
             }
         }
 
-        // Turns the corner heights into the cells of kfdp.land and puts the new grid in the place of the old one.
+        // Turns the corner heights into the cells of kfdp.land and puts the new grid in the place of the old one. A cell is its slope in
+        // whole degrees as one character, 0-9 and then a-z, the rows from south to north.
         void FinishGrid()
         {
             gridRow = -1;

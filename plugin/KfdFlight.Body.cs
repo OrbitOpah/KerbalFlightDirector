@@ -43,9 +43,8 @@ namespace KerbalFlightDirector
             }
         }
 
-        // Builds the air curve and the highest peak of a body, once per change of body.
-        // The curve goes out as one text: name;top;step;density;density;... with top and step in m
-        // and one density in kg/m3 per step from sea level to the top. No air: name;0;0.
+        // Stores the highest peak of a body and its air curve, name;top;step;density;density;... with top and step in m and one density
+        // in kg/m3 per step from sea level to the top. No air: name;0;0.
         void ReadBody(CelestialBody now)
         {
             body = now;

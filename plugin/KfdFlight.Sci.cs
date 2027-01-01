@@ -34,9 +34,10 @@ namespace KerbalFlightDirector
         };
         static readonly string[] SCI_SITUATION_NAMES = Array.ConvertAll(SCI_SITUATIONS, situation => situation.ToString());
 
-        // What RUN on the row of a kind would do now, see ReadSci for each. kfdp.sci.kinds names one by its name here in lower
-        // case, and the page reads that name.
+        // What RUN on the row of a kind would do now. Eva: a kerbal has to go outside for it. Send: it holds its result and the vessel
+        // has no storage. Holds: no storage takes its result. Crew, Ctrl, Shielded: the game refuses a run for that.
         enum SciCan { Run, Eva, Send, Holds, Used, Wait, Air, Crew, Ctrl, Shielded, Not }
+        // kfdp.sci.kinds names what RUN would do by these words, and the page reads them.
         static readonly string[] SCI_CAN_WORDS = Array.ConvertAll(Enum.GetNames(typeof(SciCan)), name => name.ToLowerInvariant());
 
         // Where a result is, as its last field in kfdp.sci.results.
@@ -46,7 +47,7 @@ namespace KerbalFlightDirector
         // The state of the sending in kfdp.sci.
         const char SCI_SENDS_NOTHING = '0';
         const char SCI_SENDS = '1';
-        const char SCI_NO_SIGNAL = '2';
+        const char SCI_NO_SIGNAL = '2';  // results wait and no antenna can send
 
         const BindingFlags SCI_HIDDEN = BindingFlags.Instance | BindingFlags.NonPublic;
         // The game's own run of an experiment, ModuleScienceExperiment.gatherData(bool showDialog). Private: the part's button
@@ -263,33 +264,8 @@ namespace KerbalFlightDirector
             }
         }
 
-        // What the SCI window cannot get from Telemachus, stored in KfdKeys as the one text of kfdp.sci:
-        // game;situation;has;biome;kinds;results;auto;autoSend;storage;sending;share;queue. The same order is in ui/packs.js.
-        // game: 1 = the save has science, 0 = none, as a sandbox game: the fields from kinds on are then empty or 0.
-        // situation: where the vessel is for science, 0 to 5: landed, splashed, flying low, flying high, space low, space
-        // high. has: a digit per situation in that order, 1 = the body has it. biome: the biome there by the game's name.
-        // kinds, results: the numbers at the heads of kfdp.sci.kinds and kfdp.sci.results, empty = no such text. The page
-        // asks for each of those long texts only when its number is new.
-        // auto, autoSend: 1 = AUTO or AUTO SEND is on. storage: 1 = a part of the vessel stores results.
-        // sending: 0 = nothing is to be sent, 1 = the antenna sends, 2 = results wait and no antenna can send. share: how far
-        // the result that is sent is, 0 to 1, empty = not known. queue: the ids of the results that are sent or wait, the one
-        // that is sent first, a comma between two.
-        // kfdp.sci.kinds: number;kinds. A kind is every experiment on board with one id, a comma between two, sorted by id:
-        // id:title:count:used:once:out:switch:can:gain:board:home:send, then left:held:biome for each of the six situations.
-        // count: its parts on board. used: those of them that are used up. once 1 = it works once. out 1 = it is the
-        // kerbal's own and he sits in the ship. switch: its switch for AUTO, 1 or 0, empty = it has none. can: what RUN on
-        // its row would do now. run = it runs. eva = a kerbal has to go outside for it. send = it holds its result and the
-        // vessel has no storage. holds = it holds its result and no storage takes it. used = every part of it is used up.
-        // wait = a run is on its way. air = it needs air and the body has none. crew, ctrl, shielded = the game refuses
-        // for want of crew, of control, or under a fairing. not = it does not work in this situation.
-        // gain 1 = one more result here is worth having. board 1 = a result for this place is on board.
-        // home, send: the science points one more result here brings, the results on board counted as home; empty = it does
-        // not work here. left: the share of the situation's science that is not home yet, 0 to 1, the mean of the map's
-        // biomes where biome is 1; empty = it does not work there. held: the share the results on board cover.
-        // kfdp.sci.results: number;results, a comma between two: id:kind:title:body:situation:biome:keeps:home:send:then:at.
-        // kind, title: the id and the title of its experiment. body, situation, biome: where it was made. keeps: the share
-        // a transmission keeps, 0 to 1. home, send: its science points either way. then: 1 = SEND, 0 = KEEP. at: 0 = in the
-        // storage, 1 = in its experiment, 2 = the antenna has it.
+        // Stores the text of kfdp.sci, in the order of ui/packs.js:
+        // game;situation;has;biome;kinds;results;auto;autoSend;storage;sending;share;queue.
         void ReadSci()
         {
             // Its own try/catch, for the reason ReadAscent has one.
@@ -325,7 +301,8 @@ namespace KerbalFlightDirector
             KfdKeys.StoreSciResults(null);
         }
 
-        // Adds the last three fields of kfdp.sci to text: sending;share;queue.
+        // Adds the last three fields of kfdp.sci to text: sending;share;queue. share: 0 to 1, empty = not known. queue: the ids of
+        // the results that are sent or wait, the one that is sent first in front.
         void AppendSending(StringBuilder text)
         {
             // The result the antenna is at: the first of the batch it is not through with.
@@ -395,11 +372,12 @@ namespace KerbalFlightDirector
             }
 
             sciBuilder.Length = 0;
-            sciBuilder.Append(hasScience ? '1' : '0').Append(';');
+            sciBuilder.Append(hasScience ? '1' : '0').Append(';');  // 0 = a game without science, as a sandbox
             sciBuilder.Append(Whole(Array.IndexOf(SCI_SITUATIONS, sciSituation))).Append(';');
             for (int i = 0; i < SCI_SITUATIONS.Length; i++) sciBuilder.Append(BodyHas(sciBody, SCI_SITUATIONS[i]) ? '1' : '0');
             sciBuilder.Append(';').Append(sciBiomeName).Append(';');
             if (sciAwake && hasScience) StoreSciTexts();
+            // The page asks for a long text only when its number here is new. Empty = there is none.
             if (sciKindsText != null) sciBuilder.Append(Whole(sciKindsNumber));
             sciBuilder.Append(';');
             if (sciResultsText != null) sciBuilder.Append(Whole(sciResultsNumber));
@@ -886,7 +864,8 @@ namespace KerbalFlightDirector
             return null;
         }
 
-        // The eighteen fields of a kind's six cells: left:held:biome for each situation, see ReadSci.
+        // The six cells of a kind, left:held:biome for each situation. left: the share of the science there that is not home yet,
+        // 0 to 1. held: the share the results on board cover. biome 1: both are the mean of the biomes of the map.
         string Cells(SciKind kind)
         {
             ScienceExperiment def = kind.def;
@@ -899,7 +878,7 @@ namespace KerbalFlightDirector
                 if (i > 0) text.Append(':');
                 if (!def.IsAvailableWhile(situation, sciBody) || !BodyHas(sciBody, situation))
                 {
-                    text.Append("::0");
+                    text.Append("::0");  // it does not work there
                     continue;
                 }
 
@@ -1255,20 +1234,24 @@ namespace KerbalFlightDirector
             KfdKeys.StoreSciResults(Whole(sciResultsNumber) + ";" + results);
         }
 
-        // Adds a kind to text, in the order ReadSci names.
+        // Adds a kind to text: id:title:count:used:once:out:switch:can:gain:board:home:send, then its cells. The same order is in
+        // sciKinds of ui/packs.js.
         void AppendKind(StringBuilder text, SciKind kind)
         {
             bool once = !kind.sample.rerunnable;
             text.Append(kind.id).Append(':').Append(kind.title).Append(':');
+            // count: its parts on board. used: those of them that are used up.
             text.Append(Whole(kind.outside ? 1 : kind.modules.Count)).Append(':').Append(Whole(kind.used)).Append(':');
-            text.Append(once ? '1' : '0').Append(':').Append(kind.outside ? '1' : '0').Append(':');
-            if (!once && !kind.outside && !vessel.isEVA) text.Append(sciSwitchedOff.Contains(kind.id) ? '0' : '1');
+            text.Append(once ? '1' : '0').Append(':').Append(kind.outside ? '1' : '0').Append(':');  // once: one run only. out: the kerbal's own
+            if (!once && !kind.outside && !vessel.isEVA) text.Append(sciSwitchedOff.Contains(kind.id) ? '0' : '1');  // empty = no switch
             text.Append(':').Append(SCI_CAN_WORDS[(int)kind.can]).Append(':');
+            // gain: one more result here is worth having. board: one for this place is on board. home and send: what one more brings.
             text.Append(kind.gain ? '1' : '0').Append(':').Append(kind.board ? '1' : '0').Append(':');
             text.Append(SciPoints(kind.home)).Append(':').Append(SciPoints(kind.send)).Append(':').Append(kind.cells);
         }
 
-        // Adds a result to text, in the order ReadSci names.
+        // Adds a result to text: id:kind:title:body:situation:biome:keeps:home:send:then:at. The same order is in sciResults of
+        // ui/packs.js.
         static void AppendResult(StringBuilder text, SciResult result, ref bool any)
         {
             if (any) text.Append(',');
@@ -1278,7 +1261,7 @@ namespace KerbalFlightDirector
             if (result.situation >= 0) text.Append(Whole(result.situation));
             text.Append(':').Append(result.biome).Append(':').Append(SciShare(result.keeps)).Append(':');
             text.Append(SciPoints(result.home)).Append(':').Append(SciPoints(result.sendValue)).Append(':');
-            text.Append(result.send ? '1' : '0').Append(':');
+            text.Append(result.send ? '1' : '0').Append(':');  // then: 1 = SEND, 0 = KEEP
             text.Append(result.holder == null ? SCI_AT_ANTENNA : result.inExperiment ? SCI_IN_EXPERIMENT : SCI_IN_STORAGE);
         }
 

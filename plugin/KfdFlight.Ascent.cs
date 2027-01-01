@@ -25,11 +25,8 @@ namespace KerbalFlightDirector
         float nextFlameLookAt;      // game time, s
         bool saidAscentFault;
 
-        // Drag, lift, nose angle, liftoff point, heat and flame effect for the ASCENT window and its flight log,
-        // stored in KfdKeys as the one text of kfdp.ascent:
+        // Stores the text of kfdp.ascent, for the window and its flight log, in the order of ui/packs.js. An empty field = no data.
         // drag;lift;aoa;launchLat;launchLon;launchAlt;heatSkin;heatCore;fxScalar;fxState.
-        // Forces in kN, angles in degrees, the liftoff point in degrees and m above sea level,
-        // heat as K over K (1 = the part blows), the flame effect 0 to 1. An empty field = no data for that one.
         void ReadAscent()
         {
             // A fault left loose in here would kill Update every 0.1 s and take the other keys down with it.
@@ -42,14 +39,14 @@ namespace KerbalFlightDirector
                 FindFlames();
                 ascentFields[0] = Plain(drag);
                 ascentFields[1] = Plain(lift);
-                ascentFields[2] = Plain(NoseAngle());
+                ascentFields[2] = Plain(NoseAngle());  // degrees
                 ascentFields[3] = Plain(groundLat);
                 ascentFields[4] = Plain(groundLon);
                 ascentFields[5] = Plain(groundAlt);
-                ascentFields[6] = Plain(skin);
+                ascentFields[6] = Plain(skin);  // K over K, 1 = the part blows
                 ascentFields[7] = Plain(core);
                 // Unity calls a destroyed object null.
-                ascentFields[8] = Plain(flames != null ? flames.FxScalar : double.NaN);
+                ascentFields[8] = Plain(flames != null ? flames.FxScalar : double.NaN);  // 0 to 1
                 ascentFields[9] = Plain(flames != null ? flames.state : double.NaN);
                 KfdKeys.Store(KfdKeys.Group.Ascent, string.Join(";", ascentFields));
             }

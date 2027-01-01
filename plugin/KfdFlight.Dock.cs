@@ -16,14 +16,8 @@ namespace KerbalFlightDirector
         string dockStateInLog;      // the state in the last log line, null = none yet
         bool saidDockFault;
 
-        // Port against port for the DOCK window, stored in KfdKeys as the one text of kfdp.dock:
-        // state;x;y;z;range;pitch;yaw;roll;closing;name. The same order is in ui/packs.js.
-        // state: 0 no target, 1 the target is no docking port, 2 the vessel is not controlled from a docking port,
-        // 3 measuring, 4 docked. x to closing are empty unless state is 3, name unless it is 3 or 4.
-        // x, y, z in m: the own port's face as seen from the target port. z out along the port's axis; x and y off that axis,
-        // along the vessel's own right and up. range in m, face to face. pitch, yaw in degrees: the own port's axis against
-        // the way into the target port, plus is nose high and nose right. roll in degrees: the vessel's up against the
-        // target port's up, plus is rolled right. closing in m/s, plus when the range shrinks. name: the target port's vessel.
+        // Stores the text of kfdp.dock, in the order of ui/packs.js: state;x;y;z;range;pitch;yaw;roll;closing;name. state: 0 no target,
+        // 1 the target is no docking port, 2 the vessel is not controlled from a docking port, 3 measuring, 4 docked.
         void ReadDock()
         {
             // Its own try/catch, for the reason ReadAscent has one: a fault in here must not take the other keys down.
@@ -105,14 +99,14 @@ namespace KerbalFlightDirector
             Vector3d speed = vessel.obt_velocity - there.vessel.obt_velocity;
             double closing = -Vector3d.Dot(speed, apart) / range;
 
-            dockFields[1] = Plain(Vector3d.Dot(offAxis, right));
-            dockFields[2] = Plain(Vector3d.Dot(offAxis, up));
-            dockFields[3] = Plain(Vector3d.Dot(apart, axis));
-            dockFields[4] = Plain(range);
-            dockFields[5] = Plain(pitch);
-            dockFields[6] = Plain(yaw);
-            dockFields[7] = Plain(roll);
-            dockFields[8] = Plain(closing);
+            dockFields[1] = Plain(Vector3d.Dot(offAxis, right));  // m off the target port's axis, along the vessel's right
+            dockFields[2] = Plain(Vector3d.Dot(offAxis, up));  // m off that axis, along the vessel's up
+            dockFields[3] = Plain(Vector3d.Dot(apart, axis));  // m out along that axis
+            dockFields[4] = Plain(range);  // m, face to face
+            dockFields[5] = Plain(pitch);  // degrees, plus = nose high
+            dockFields[6] = Plain(yaw);  // degrees, plus = nose right
+            dockFields[7] = Plain(roll);  // degrees, plus = rolled right
+            dockFields[8] = Plain(closing);  // m/s, plus = the range shrinks
         }
     }
 }
