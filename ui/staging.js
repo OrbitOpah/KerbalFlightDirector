@@ -6,7 +6,7 @@ import * as telemetry from "./telemetry.js";
 import { DV_CAUTION, PAUSED_KEY } from "./constants.js";
 import { stageEngines, stageFalls, stagePresses, stageStages } from "./packs.js";
 
-// The pack kfdp.stage by its fields (packs.js). What each one means: the comment at ReadStage in
+// The pack kfdp.stage by its fields (packs.js). What each one means: at ReadStage and StageText in
 // plugin/KfdFlight.Stage.cs.
 const COUNTER_KEY = "kfdp.stage.counter";
 // 1 while the player has locked staging (Alt+L), else 0.

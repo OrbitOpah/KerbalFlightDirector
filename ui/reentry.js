@@ -8,7 +8,7 @@ import { DEG, clamp, cross, dot, size } from "./maths.js";
 import { entryChutes, entryHeats, entryTable } from "./packs.js";
 import { burnFor, entryOf, fall, lapAfter, seekBand, startAt, turnedBy } from "./fall.js";
 
-// The numbers of the pack kfdp.entry (packs.js) that the window reads. What each one means: the comment at ReadEntry in
+// The numbers of the pack kfdp.entry (packs.js) that the window reads. What each one means: where it is written in
 // plugin/KfdFlight.Entry.cs.
 const FIELDS = [
   "tableId", "radius", "climb", "along", "spinUp", "spinAlong", "spinAcross", "mass", "drogue", "drogueSafe", "main",

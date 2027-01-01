@@ -41,11 +41,10 @@ const PACK_KEY = "kfdp.xfer.bodies";
 // The orbits get as long: Telemachus answers in one.
 const WAIT_UPDATES = 10;
 
-// The plugin's actions: kfdp.xfer.warp[ut] warps to a game time, kfdp.xfer.alarm[ut,title] sets an alarm of this vessel, in
-// place of one of the same title. Telemachus cuts a title at "[" and at every comma.
-// kfdp.xfer.target[body] is there because the game refuses tar.setTargetBody of Telemachus after a click on this PC's page.
+// The plugin's own, because the game refuses tar.setTargetBody of Telemachus after a click on this PC's page.
 const TARGET_ACTION = "kfdp.xfer.target";
-const WARP_ACTION = "kfdp.xfer.warp";
+const WARP_ACTION = "kfdp.xfer.warp";  // [ut] warps to a game time
+// [ut,title] sets an alarm of this vessel, in place of one of the same title. Telemachus cuts a title at "[" and at every comma.
 const ALARM_ACTION = "kfdp.xfer.alarm";
 const NOT_IN_A_TITLE = /[[\],]/g;
 

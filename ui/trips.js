@@ -242,6 +242,7 @@ function toSibling(bodies, vessel, from, there, moon, planet) {
   const home = planet === undefined ? undefined : afterAir(planet, from);
   return {
     ends,
+    // The capture at a moon, and the burn back into an orbit round one, each after a pass through the air of its planet.
     viaAir: braked === undefined ? undefined : captureInto(moon, braked),
     homeViaAir: home === undefined ? undefined : Math.abs(speedWithin(from, vessel.peR, home) - vessel.speed),
     flight: way.time,
@@ -272,12 +273,8 @@ function toParent(vessel, from, parent) {
  * @param {{body: number, peR: number, speed: number, orbit: object}} vessel  the body it goes round, the lowest point of
  *   its orbit, its speed there, and the orbit as orbitAt() gives it
  * @param {number} to  the number of the body to go to
- * @returns {object|undefined} ends: what the trip costs with the plane changed at either end, each { eject, capture,
- *   home }; flat: to a moon of the body the vessel goes round, the end for withMatch(); flight in s; phase for the
- *   timing; air, homeAir, landing and climb for marksOf(); viaAir and homeViaAir: the capture at a moon of another
- *   planet and the burn back into an orbit round a moon, each after a pass through the air of the moon's planet,
- *   undefined where there is no such pass. undefined = a trip this file does not work out: from an orbit round the
- *   star, or to the star itself
+ * @returns {object|undefined} the trip as toMoon(), toSibling() or toParent() puts it together. undefined = one this file does
+ *   not work out: from an orbit round the star, or to the star itself
  */
 export function tripTo(bodies, vessel, to) {
   const from = bodies[vessel.body];

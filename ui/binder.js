@@ -171,9 +171,7 @@ function durationText(seconds) {
  *   format needs a number. The piece then shows no data.
  */
 function formatValue(piece, value) {
-  // Knows only the formats the drawing uses: text, fixed, signed, percent, distance, range, altitude, angle, duration,
-  // timespan, burn.
-  // The part after the colon: a count of decimals, the word "signed" on a distance, or "short" on a timespan.
+  // The part after the colon: a count of decimals, "signed" on a distance, or "short" on a timespan.
   const [name, option] = piece.format.split(":");
 
   if (name === "text") return String(value);

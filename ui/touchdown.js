@@ -11,8 +11,8 @@ import {
 import { clamp } from "./maths.js";
 import { readCells, slopeAt, steepOutlines, toGround } from "./slopes.js";
 
-// The numbers of the pack kfdp.land (packs.js) that the window reads. What each one means, and its sign: the comment at
-// ReadLand in plugin/KfdFlight.Land.cs.
+// The numbers of the pack kfdp.land (packs.js) that the window reads. What each one means, and its sign: where ReadLand fills
+// it in plugin/KfdFlight.Land.cs.
 const FIELDS = [
   "height", "g", "ahead", "vRight", "vAhead", "aRight", "aAhead", "upX", "upZ", "gndX", "slope", "downhill", "legs",
   "legsDown", "limit", "tip", "siteRight", "siteAhead", "gridRange", "gridEast", "gridNorth",

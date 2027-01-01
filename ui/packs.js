@@ -40,7 +40,7 @@ const PACKS = [
     fields: [["kfdp.rndz.targetSituation", text], ["kfdp.rndz.canPlan", number]],
   },
   // All numbers but the last, the name of the target port's vessel: "" = no port is measured and none is locked.
-  // What each one means: the comment at ReadDock in plugin/KfdFlight.Dock.cs.
+  // What each one means: at MeasureDock in plugin/KfdFlight.Dock.cs.
   {
     key: "kfdp.dock",
     fields: [
@@ -57,9 +57,8 @@ const PACKS = [
     key: "kfdp.plan",
     fields: [["kfdp.plan.canPlan", number], ["kfdp.plan.done", number], ["kfdp.plan.nodes", text], ["kfdp.plan.patches", text]],
   },
-  // Three numbers, then five lists as texts, which powerKinds, powerParts, powerSwitches and powerStrip below split, then the
-  // vessel's id as a text. "" = nothing aboard gives charge, takes it or can be switched. What each one means: the comment at
-  // ReadPower in plugin/KfdFlight.Power.cs.
+  // Three numbers, the lists powerKinds, powerParts, powerSwitches and powerStrip below split, and the id of the vessel. "" = nothing
+  // aboard gives charge, takes it or can be switched. What each one means: at ReadPower in plugin/KfdFlight.Power.cs.
   {
     key: "kfdp.power",
     fields: [
@@ -70,7 +69,7 @@ const PACKS = [
     ],
   },
   // 22 numbers, then the cells of the slope grid as one text.
-  // What each one means: the comment at ReadLand in plugin/KfdFlight.Land.cs.
+  // What each one means: where ReadLand fills it in plugin/KfdFlight.Land.cs.
   {
     key: "kfdp.land",
     fields: [
@@ -90,7 +89,7 @@ const PACKS = [
     fields: [["kfdp.xfer.bodies", text]],
   },
   // 18 numbers, the parts as one text (entryHeats below), the name of the target on the ground, the vessel the table is
-  // for and what the chutes take (entryChutes below). What each means: at ReadEntry in plugin/KfdFlight.Entry.cs.
+  // for and what the chutes take (entryChutes below). What each means: where it is written in plugin/KfdFlight.Entry.cs.
   {
     key: "kfdp.entry",
     fields: [
@@ -108,9 +107,8 @@ const PACKS = [
       ["kfdp.entry.leadEngine", number],
     ],
   },
-  // The stage counter and the staging lock (1 or 0), then five lists as texts, which stageStages, stagePresses, stageEngines
-  // and stageFalls below split. "" = none, and for stages, after and falls also: the game has no delta-v numbers.
-  // What each one means: the comment at ReadStage in plugin/KfdFlight.Stage.cs.
+  // The counter and the lock (1 or 0), then the lists stageStages, stagePresses, stageEngines and stageFalls below split. "" = none,
+  // or the game has no delta-v numbers. What each one means: at ReadStage and StageText in plugin/KfdFlight.Stage.cs.
   {
     key: "kfdp.stage",
     fields: [
@@ -118,9 +116,8 @@ const PACKS = [
       ...each(text, ["kfdp.stage.stages", "kfdp.stage.presses", "kfdp.stage.lit", "kfdp.stage.after", "kfdp.stage.falls"]),
     ],
   },
-  // The part count, the game time of the newest save in the event log in s, the numbers of the log and of the lists, how
-  // many vessels are nearby, and the nearest as a text for statusNearest below. The log and the lists are the texts of
-  // kfdp.status.log and kfdp.status.lists, for statusLog and statusLists. What each field means: plugin/KfdFlight.Status.cs.
+  // saved in s of game time. logId and listsId are the numbers of the long texts that statusLog and statusLists below split, and
+  // statusNearest splits the last field. What each one means: at ReadStatus in plugin/KfdFlight.Status.cs.
   {
     key: "kfdp.status",
     fields: [
@@ -128,9 +125,8 @@ const PACKS = [
       ["kfdp.status.nearest", text],
     ],
   },
-  // The game time of the reading in s, where the Sun stands overhead, the turn of the body, whether the body has ground,
-  // the target's id, the numbers of the three long texts, and the place kfdp.track.biome named with its biome. The long
-  // texts are split by trackGround, trackSky and trackPlaces below. What each field means: plugin/KfdFlight.Track.cs.
+  // skyId, placesId and groundId are the numbers of the long texts that trackSky, trackPlaces and trackGround below split. The
+  // last three are the place kfdp.track.biome named. What each one means: at ReadTrack in plugin/KfdFlight.Track.cs.
   {
     key: "kfdp.track",
     fields: [
@@ -143,9 +139,8 @@ const PACKS = [
       ["kfdp.track.biome", text],
     ],
   },
-  // Whether the game runs CommNet, then the five stops of the time warp that are on, in the order of Stop in
-  // plugin/KfdKeys.cs, then the minutes before a burn its stop comes at. The text is built at ReadSetup in
-  // plugin/KfdFlight.Setup.cs.
+  // CommNet, then the five stops of the time warp in the order of Stop in plugin/KfdKeys.cs, then the minutes the stop before a
+  // burn comes ahead of it. Written at ReadSetup in plugin/KfdFlight.Setup.cs.
   {
     key: "kfdp.setup",
     fields: [
@@ -156,9 +151,8 @@ const PACKS = [
       ["kfdp.setup.burnMinutes", number],
     ],
   },
-  // Whether the save has science, the situation (0 landed to 5 space high), a digit per situation the body has, the biome,
-  // the numbers of the two long texts, AUTO, AUTO SEND, whether a part stores results, the state of the sending, how far
-  // it is, and the ids that are sent or wait. The long texts: sciKinds and sciResults below. plugin/KfdFlight.Sci.cs, ReadSci.
+  // situation: 0 landed to 5 space high, and has is a digit for each. kindsId and resultsId are the numbers of the long texts that
+  // sciKinds and sciResults below split. What each one means: at ReadSci and LookAtSci in plugin/KfdFlight.Sci.cs.
   {
     key: "kfdp.sci",
     fields: [
@@ -186,7 +180,7 @@ const PACKS = [
 ];
 
 // Field order of one node and of one patch in the lists of kfdp.plan, split on ":". All numbers but body, the name of the body.
-// What each one means: the comment at ReadPlan in plugin/KfdFlight.Plan.cs.
+// What each one means: at NodesText and PatchesText in plugin/KfdFlight.Plan.cs.
 const PLAN_NODE_FIELDS = ["ut", "radial", "normal", "prograde", "burn", "stages"];
 const PLAN_PATCH_FIELDS = [
   "body", "gm", "radius", "sma", "ecc", "inc", "lan", "argPe", "mean", "epoch", "start", "end", "ends", "node",
@@ -321,8 +315,8 @@ export function xferBodies(text) {
   return splitList(text, ["surface", "pressure"]).map((body) => ({ surface: body.surface === 1, pressure: body.pressure ?? 0 }));
 }
 
-// Field order of the table kfdp.entry.table, split on ";", and of one part in its last field, split on ":", where
-// FLOW_FIELDS follow once per heat Mach. What each means: at EntryTableText and WritePhysics in plugin/KfdFlight.Entry.cs.
+// Field order of the table kfdp.entry.table, split on ";", and of one part in its last field, split on ":", where FLOW_FIELDS
+// follow once per heat Mach. What each means: at EntryTableText, WritePhysics and WriteTablePart in plugin/KfdFlight.Entry.cs.
 const TABLE_NUMBERS = ["id", "body", "gm", "radius", "top", "step", "soi", "index"];
 const PHYSICS_FIELDS = [
   "newtonTemp", "machTemp", "machTempPower", "blendFrom", "blendTo", "blendPower", "heatScale", "newtonDensityPower",
@@ -495,23 +489,21 @@ export function statusNearest(text) {
 /**
  * The lists of kfdp.status.lists, "7;1;1;Mun Relay 2;KSC;1110000000;Bob Kerman:3:Scientist:Mk1 Lander Can;panel:OX-STAT;1:2:Toggle Panels":
  * the number, then comm;home;relays;station;sas;crew;broken;keys.
- * @returns {object} comm: false = the game runs no CommNet. home: true = the vessel has a path home, false = none,
- *   undefined = it has no connection. relays: the relays of that path by name, from the vessel on. station: the ground
- *   station it ends at, "" = none. sas: per mode of the game whether the vessel can hold it. crew: the kerbals aboard,
- *   level 0 to 5. broken: the broken parts, kind "" = none of the kinds the plugin names. keys: per name of action on a
- *   key how many actions of that name the key fires, key = "1" to "10" or "abort"
+ * @returns {object} the same fields by name
  */
 export function statusLists(text) {
   const [id, comm, home, relays, station, sas, crew, broken, keys] = text.split(";");
   return {
     id: Number(id),
-    comm: comm !== "0",
-    home: home === "1" ? true : home === "0" ? false : undefined,
-    relays: (relays ?? "") === "" ? [] : relays.split(","),
-    station: station ?? "",
-    sas: [...(sas ?? "")].map((digit) => digit === "1"),
+    comm: comm !== "0",  // false = the game runs no CommNet
+    home: home === "1" ? true : home === "0" ? false : undefined,  // a path home. undefined = no connection
+    relays: (relays ?? "") === "" ? [] : relays.split(","),  // of the path home, from the vessel on
+    station: station ?? "",  // the ground station the path ends at, "" = none
+    sas: [...(sas ?? "")].map((digit) => digit === "1"),  // per mode of the game: the vessel can hold it
     crew: entriesOf(crew).map(([name, level, job, part]) => ({ name, level: Number(level), job: job ?? "", part: part ?? "" })),
+    // kind "" = none of the kinds the plugin names.
     broken: entriesOf(broken).map(([kind, part]) => ({ kind, part: part ?? "" })),
+    // key: "1" to "10" or "abort". count: how many actions of that name the key fires.
     keys: entriesOf(keys).map(([key, count, name]) => ({ key, count: Number(count), name: name ?? "" })),
   };
 }
@@ -585,9 +577,9 @@ const SCI_SITUATIONS = 6;
 /**
  * The experiments on board of kfdp.sci.kinds, "4;crewReport:Crew Report:1:0:0:0:1:run:1:0:1.5:1.5:1:0:1:1:0:1:...": its
  * number, then per kind id:title:count:used:once:out:switch:can:gain:board:home:send and left:held:biome per situation.
- * @returns {{id: number, kinds: object[]}} per kind what the comment at ReadSci in plugin/KfdFlight.Sci.cs names.
- *   switchOn: undefined = the kind has no switch. home, sent: science points, undefined = it does not work here. cells:
- *   left and held 0 to 1, left undefined = it does not work there. A kind without an id or a count is left out
+ * @returns {{id: number, kinds: object[]}} switchOn: undefined = the kind has no switch. home, sent: science points, undefined =
+ *   it does not work here. cells: left and held 0 to 1, left undefined = it does not work there. A kind without an id or a
+ *   count is left out
  */
 export function sciKinds(text) {
   const [id, list] = text.split(";");

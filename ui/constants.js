@@ -2,7 +2,7 @@
 
 // The version of the mod, on SETUP's last line. The plugin's stands in plugin/KerbalFlightDirector.csproj: a release
 // raises both.
-export const VERSION = "1.0.0";
+export const VERSION = "1.0.1";
 
 // ms between updates, one rate for every key: Telemachus keeps one per socket. At 250 the pointers and the vessel on the
 // graph stutter (seen in the game). Every glide on the page lasts as long, so it ends as the next update lands.

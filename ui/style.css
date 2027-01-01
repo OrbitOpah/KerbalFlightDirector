@@ -44,8 +44,7 @@ body {
 }
 
 
-/* The drawing is 1920 x 1080 units and keeps its shape: fullscreen on a 1920 x 1080 monitor one unit is one pixel.
-   display: block, because the browser leaves room under an inline SVG for the tails of letters.
+/* 1920 x 1080 units. display: block, because the browser leaves room under an inline SVG for the tails of letters.
    Pixel shift of SETUP: monitor.js sets --kfd-shift to where the picture stands, right and down of its place. */
 #screen svg {
   display: block;

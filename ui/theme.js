@@ -11,19 +11,17 @@ const COLOUR = /^#[0-9a-f]{6}$/i;
 const COLOUR_MARK = /^data-(color|fill)-/;
 const STYLE_COLOUR = /(^|;)(\s*)(fill|stroke):(#[0-9a-f]{6})/gi;
 
-// The colours that stand for another thing in some places than in most. Their variable there is --<job>-<colour>, and
-// --c-<colour> everywhere else. fill, line and text: what is painted. The others are named by the mark data-paint of a
-// piece: "word" on a green box, "tag" = the box under such a word, "shape" = black that is no number box, "box" = inside
-// a number box, "frame" = the line round one. tests/sheets/themes/colours.py writes the same names into themes.css.
+// The colours that stand for another thing in some places than in most, by what is painted or by the mark data-paint of a piece.
+// Their variable there is --<job>-<colour>. tests/sheets/themes/colours.py writes the same names into themes.css.
 const JOBS = {
   fill: ["000000", "ffb000", "ff0000", "4f9658", "8ef0a8", "4d9dff"],
   line: ["000000", "ffb000", "4f9658"],
   text: ["58b877"],
-  word: ["e0e0e6"],
-  tag: ["4f9658", "3d8bff"],
-  shape: ["000000"],
-  box: ["000000"],
-  frame: ["ffb000"],
+  word: ["e0e0e6"],  // on a green box
+  tag: ["4f9658", "3d8bff"],  // the box under such a word
+  shape: ["000000"],  // black that is no number box
+  box: ["000000"],  // inside a number box
+  frame: ["ffb000"],  // the line round one
 };
 const FILL_MARKS = ["word", "tag", "shape", "box"];
 // The colours of the drawing, and whether those without a line in themes.css have been named on the console.

@@ -1,6 +1,6 @@
 // The event log of the STATUS window as rows: what kind of event a code of the plugin is, its words and its tone, and
 // what a view of the log shows. Words and counts only: no page and no telemetry.
-// The codes and what the name of each holds: the comment at ReadStatus in plugin/KfdFlight.Status.cs.
+// The codes and what the name of each holds: where plugin/KfdFlight.Status.cs and plugin/KfdLog.cs write a line.
 
 import { briefSpanText, stampText } from "./clock.js";
 import { DOTS } from "./constants.js";
@@ -133,11 +133,7 @@ export function loadedSince(before, after) {
  * @param {number} first    the line in the top row
  * @param {number} rows     how many rows the log has
  * @param {number|undefined} now  the game time in s, for how long ago a line was. undefined = not known
- * @returns {object} rows: per row what shownOf() gives, with stamp, ago and mark ("dot", "diamond" or none) added.
- *   range: "1 to 16 of 214". since: the events since the quicksave F9 loads, undefined for none. bracket: the rows since
- *   that quicksave, { from, to, openTop, openBottom }, an end that is out of sight is open. rail: { from, to }, the rows
- *   the rail runs along. thumb: { size, at } of the scroll bar as shares of its track and of its way, null while every
- *   line fits. bracket and rail are null for none
+ * @returns {object} what the log is drawn from: its rows, the bracket, the rail and the scroll bar
  */
 export function viewOf(lines, first, rows, now) {
   const last = Math.min(first + rows, lines.length) - 1;
@@ -161,11 +157,14 @@ export function viewOf(lines, first, rows, now) {
   return {
     rows: shown,
     range: lines.length === 0 ? "0 of 0" : `${first + 1} to ${last + 1} of ${lines.length}`,
-    since: bracketed ? since : undefined,
+    since: bracketed ? since : undefined,  // the events since the quicksave F9 loads
+    // The rows since that quicksave. An end that is out of sight is open.
     bracket: bracketed && first < quick
       ? { from: 0, to: Math.min(quick - 1, last) - first, openTop: first > 0, openBottom: quick - 1 > last }
       : null,
+    // The rows the rail runs along.
     rail: Math.max(railFrom, first) <= last ? { from: Math.max(railFrom, first) - first, to: last - first } : null,
+    // The scroll bar, as shares of its track and of its way. null = every line fits.
     thumb: lines.length > rows ? { size: rows / lines.length, at: first / (lines.length - rows) } : null,
   };
 }

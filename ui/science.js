@@ -10,7 +10,7 @@ import { longText } from "./longtext.js";
 import { sciKinds, sciResults } from "./packs.js";
 import { lastTop, signalPercent, signalState, windowOf } from "./roster.js";
 
-// The pack kfdp.sci by its fields (packs.js). What each one means: the comment at ReadSci in plugin/KfdFlight.Sci.cs.
+// The pack kfdp.sci by its fields (packs.js). What each one means: at ReadSci and LookAtSci in plugin/KfdFlight.Sci.cs.
 const GAME_KEY = "kfdp.sci.game";
 const SITUATION_KEY = "kfdp.sci.situation";
 const HAS_KEY = "kfdp.sci.has";
@@ -176,10 +176,7 @@ function madeFrom() {
 
 /**
  * Works out everything the SCI window shows. computed.js calls it once per refresh.
- * @returns {object} one field per kfd.sci. value. title is the bar's state line. page: "here", "results" or "none" for
- *   a game without science. science: true, false, or undefined for no data. head, here, foot, list and sending are for
- *   the pictures. share: how far the result that is sent is, 0 to 1. signal: whole percent, signalState: its limit
- *   state. A field that is undefined = no data
+ * @returns {object} one field per kfd.sci. value. A field that is undefined = no data
  */
 export function update() {
   kindsText.follow(telemetry.number(KINDS_ID_KEY));
@@ -194,8 +191,8 @@ export function update() {
   const signal = signalAsked ? signalPercent(telemetry.number(SIGNAL_KEY), telemetry.read(COMMNET_KEY) === true) : undefined;
   return {
     ...shown,
-    share: shown.sending.state === "sending" ? telemetry.number(SHARE_KEY) : undefined,
-    signal,
+    share: shown.sending.state === "sending" ? telemetry.number(SHARE_KEY) : undefined,  // of the result that is sent, 0 to 1
+    signal,  // whole percent
     signalState: signalState(signal),
   };
 }

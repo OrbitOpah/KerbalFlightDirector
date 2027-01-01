@@ -8,7 +8,7 @@ import {
   DOCK_GO_UNDER_MS, DOCK_KEY_ANGLE_DEG, DOCK_KEY_OFFSET_M, DOCK_SET_POINT_M, DOCK_TILT_LIMIT_DEG, IDLE,
 } from "./constants.js";
 
-// The pack kfdp.dock by its fields (packs.js). What each one means, and its sign: the comment at ReadDock in
+// The pack kfdp.dock by its fields (packs.js). What each one means, and its sign: at ReadDock and MeasureDock in
 // plugin/KfdFlight.Dock.cs.
 const STATE_KEY = "kfdp.dock.state";
 const NAME_KEY = "kfdp.dock.name";

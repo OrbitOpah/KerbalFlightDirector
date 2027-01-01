@@ -11,7 +11,7 @@ import { longText } from "./longtext.js";
 import { statusLists, statusLog, statusNearest } from "./packs.js";
 import { keyWords, lastTop, nextAlarms, pathOf, signalPercent, signalState, windowOf } from "./roster.js";
 
-// The pack kfdp.status by its fields (packs.js). What each one means: the comment at ReadStatus in
+// The pack kfdp.status by its fields (packs.js). What each one means: at ReadStatus and NearbyText in
 // plugin/KfdFlight.Status.cs.
 const PARTS_KEY = "kfdp.status.parts";
 // The game time of the newest save in the event log, in whole s.

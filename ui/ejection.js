@@ -426,15 +426,16 @@ function finished(trip, found) {
       const passAt = round.epoch - round.mean / round.n;
       return {
         ut,
-        burn: inNodeFrame(here, sub(passing.vel, here.vel)),
-        eject: passing.eject,
-        capture: passing.capture,
+        burn: inNodeFrame(here, sub(passing.vel, here.vel)),  // { radial, normal, prograde }, m/s
+        eject: passing.eject,  // the size of the burn, m/s
+        capture: passing.capture,  // the burn at the pass into a circle, m/s
         arrive: passAt,
-        flight: passAt - ut,
-        place: placeAt(there.orbit, passAt),
-        into: size(passing.into),
+        flight: passAt - ut,  // s from the burn to the pass
+        place: placeAt(there.orbit, passAt),  // where the body is then, m from the parent's centre
+        into: size(passing.into),  // m/s against the body as the vessel comes to its sphere
+        // From the travel of the body the vessel leaves back along its orbit to the burn, rad.
         angle: ejectAngle(orbit, from.orbit, here.at, ut),
-        ecc: path.out.ecc,
+        ecc: path.out.ecc,  // of the path out
       };
     }
   }
@@ -451,18 +452,13 @@ function atChanceOf(trip, shown) {
 }
 
 /**
- * The node to a body that goes round the same parent as the body the vessel goes round, or from a moon the same parent
- * as the moon's planet: the cheapest burn that leaves before the bodies stand the same way again, on a path that passes
- * the body passOver() from its centre.
+ * The node to a body round the same parent as the body the vessel goes round, or from a moon as its planet: the cheapest burn
+ * before the bodies stand the same way again, on a path that passes the body passOver() from its centre.
  * @param {object[]} bodies  as tripTo() of ui/trips.js takes them
  * @param {object} vessel    as tripTo() takes it
  * @param {object} phase     the phase of the trip of tripTo() to that body
  * @param {object} [shown]   a node this gave before for all but the same orbit, whose chance to leave is to be kept
- * @returns {object|undefined} ut: the time of the burn. burn: { radial, normal, prograde } as the game's node takes it,
- *   m/s. eject: its size. capture: the burn at the pass into a circle. arrive: the time of the pass. flight: s from the
- *   burn to it. place: where the body is then, from the parent's centre. into: m/s against the body as the vessel comes
- *   to its sphere. angle: from the direction of travel of the body the vessel leaves back along its orbit to the burn,
- *   rad. ecc: the eccentricity of the path out. undefined = no node is found, or the two bodies keep step
+ * @returns {object|undefined} the node as finished() hands it out. undefined = no node is found, or the two bodies keep step
  */
 export function nodeToBody(bodies, vessel, to, phase, now, shown) {
   const span = windowLap(phase);

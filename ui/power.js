@@ -140,9 +140,8 @@ function paintChart(view) {
 }
 
 /**
- * Reads the chart. On its group: data-x and data-width, the span from now at its left end in px, data-zero and
- * data-top, the y of 0 and of the top of the axis as drawn, and data-grow, the px it grows for a row place not taken.
- * A piece that stands on a line of the scale carries data-line, the line's number from 0 up.
+ * Reads the chart. On its group, in px: data-x and data-width of the span from now, data-zero and data-top, the y of 0 and of the
+ * top of the axis, and data-grow per row place not taken. data-line on a piece: the line of the scale it stands on, from 0 up.
  * @param {SVGGElement} el  the group with data-plot="power-chart"
  * @param {(name: string) => *} read  the binder's value of a name, undefined for no data
  * @returns {object} a piece for binder.js: names to subscribe to and show()

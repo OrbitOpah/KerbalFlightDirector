@@ -295,9 +295,8 @@ function paintDevice(view) {
 }
 
 /**
- * Reads Open on another device. The group "blocked" stands there while the firewall blocks the game, its line "then" with
- * the address "then-address". The group "open" has the three lines "address" in their "address-box", "ip" under its "hint",
- * the path "code" on its square "code-ground", "code-outline" for no code, and the key with data-setup="copy".
+ * Reads Open on another device: the group "blocked", which stands there while the firewall blocks the game, and the group "open".
+ * "code" is the path of the QR code on its square "code-ground", and "code-outline" stands there for no code.
  * @param {SVGGElement} el  the group with data-plot="setup-device"
  * @param {(name: string) => *} read  the binder's value of a name
  * @returns {object} a piece for binder.js
@@ -539,9 +538,8 @@ function paintTheme(view) {
 }
 
 /**
- * Reads Theme. A square carries data-setup="mode" or data-setup="sight" and data-to, its word in theme.js: the parts
- * "edge-off", "edge-on", "name" and "tag". OFF is a key with data-setup="sight". What shows the colours of an option carries
- * data-sight: its wheel, and the lines over the tanks of that wheel.
+ * Reads Theme. A square carries data-setup="mode" or "sight" and data-to, its word in theme.js. OFF is a key with
+ * data-setup="sight". What shows the colours of an option carries data-sight: its wheel, and the lines over its tanks.
  * @param {SVGGElement} el  the group with data-plot="setup-theme"
  * @param {(name: string) => *} read  the binder's value of a name
  * @returns {object} a piece for binder.js

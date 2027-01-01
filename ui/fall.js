@@ -335,16 +335,13 @@ function heatStep(craft, kept, next, span, point) {
  * Flies a vessel through the air until it is on the ground or out of the air again. Its nose is taken to be held
  * retrograde: the table is measured that way.
  * @param {object} craft  the table of kfdp.entry.table, as entryTable() of packs.js reads it
- * @param {object} start  at and vel: place in m from the body's centre and velocity in m/s, in axes whose first one runs
- *   through the place and whose second one lies along the velocity's flat part. spin: the body's turn in rad/s. mass in
- *   t. heats: per part of the table { skin, core, ablator }, with gone: true for a part that is no longer there.
- *   chutes: per kind of chute { safe, base, power, scale, fade }, safe in K, or undefined for a kind that is not asked for
+ * @param {object} start  at (m from the body's centre) and vel (m/s), in axes whose first one runs through the place and whose
+ *   second one lies along the velocity's flat part, spin in rad/s, mass in t. heats: per part of the table { skin, core,
+ *   ablator, gone }. chutes: per kind what entryChutes() of packs.js gives, undefined for one that is not asked for
  * @param {boolean} keepPath  false leaves the points out
- * @returns {object} end: "ground", "out" or "time". points: [angle round the body from the start in rad, height in m,
- *   s since the start]. at, vel: where it ended. low: the lowest point as [angle, height]. peaks: the hottest each skin
- *   got, K. peakAt: the point at which it got there, 0 = at the start. safeFrom: per kind of chute the point from which
- *   the flow stays safe for it down to the ground, undefined when it does not. heats: the parts as they ended.
- *   seconds: how long it took
+ * @returns {object} end: "ground", "out" or "time". points: [angle round the body in rad, height in m, s], from the start on.
+ *   at, vel: where it ended. low: the lowest point as [angle, height]. peaks: the hottest each skin got, K, and peakAt the
+ *   point it got there at, 0 = the start. heats: the parts as they ended
  */
 export function fall(craft, start, keepPath = true) {
   let at = start.at;
@@ -401,6 +398,7 @@ export function fall(craft, start, keepPath = true) {
     vel = next.vel;
     seconds += span;
   }
+  // Per kind of chute the point from which the flow stays safe for it down to the ground.
   const safeFrom = chutes.map((limits, kind) => (
     limits !== undefined && end === "ground" && kept.hotUntil[kind] < reached ? kept.hotUntil[kind] : undefined));
   return { end, points, at, vel, low, peaks: heats.map((heat) => heat.peak), peakAt: kept.peakAt, safeFrom, heats, seconds };

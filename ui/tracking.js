@@ -18,7 +18,7 @@ import { comesRound, costToMeet, groundTimes, meetingPasses, orbitOfPath, planeA
 import { bearingTo, courseAt, planeOver, steerFor } from "./standpoint.js";
 import { heightAt, heightLines, heightsUnder, highest, isWhole, isWholeBody, outlinesAbove } from "./terrain.js";
 
-// The pack kfdp.track by its fields (packs.js). What each one means: the comment at ReadTrack in
+// The pack kfdp.track by its fields (packs.js). What each one means: where ReadTrack fills it in
 // plugin/KfdFlight.Track.cs.
 const PACK_UT_KEY = "kfdp.track.ut";
 const SUN_LAT_KEY = "kfdp.track.sunLat";
@@ -1119,13 +1119,8 @@ function stepsThrough(inFlight, onGround, ownAt, radius) {
  * @param {object|null} picked  pickedNow()
  * @param {boolean} near  the vessel stands without a target in orbit: the places are named in white with the way to
  *   each under its name, in a full sky too
- * @returns {object} marks: [lon, lat] of each mark, by kind and "ksc". target: the place of the target's ring, or null.
- *   targetPlace: the target while it stands on the body, its kind and its place, or null. names: nameOf() of what is
- *   named at its mark, the first to find a place first. edge: what is named along the upper edge of a full sky, from
- *   west to east, each with its range in m. aim: what the row of the target needs, null without a target on the map:
- *   its name, and range (m, in flight) or stands with pass (on the ground, as givePasses() leaves it). hits: id, lon and
- *   lat of everything a click can pick. pick: what is picked, null = none: id, lon, lat, name and range (m, undefined =
- *   none under its name). And for the model alone: steps (stepsThrough()) and chosen, the picked thing with flies
+ * @returns {object} what the map draws and a click can pick, what the row of the target needs, and for the model alone steps
+ *   and chosen
  */
 function thingsNow(facts, spin, ut, ownAt, place, legs, picked, near) {
   const here = toward(place);
@@ -1171,14 +1166,17 @@ function thingsNow(facts, spin, ut, ownAt, place, legs, picked, near) {
   }
   const name = (thing) => thing.name.slice(0, NAME_LETTERS);
   return {
-    marks,
-    target: target === null ? null : { lon: target.lon, lat: target.lat },
-    targetPlace: aimed === null ? null : { kind: aimed.kind, lon: aimed.lon, lat: aimed.lat },
-    names,
+    marks,  // [lon, lat] each, by kind and "ksc"
+    target: target === null ? null : { lon: target.lon, lat: target.lat },  // the place of its ring
+    targetPlace: aimed === null ? null : { kind: aimed.kind, lon: aimed.lon, lat: aimed.lat },  // while it stands on the body
+    names,  // at their marks, the first to find a place first
+    // Named along the upper edge of a full sky, from west to east, each with its range in m.
     edge: edge.map((thing) => ({ id: thing.id, lon: thing.lon, lat: thing.lat, name: name(thing), range: thing.far })),
+    // For the row of the target: its range in m in flight, on the ground its pass as givePasses() leaves it.
     aim: target !== null ? { name: name(target), range: ranged ? target.far : undefined }
       : aimed !== null ? { name: name(aimed), stands: true, pass: aimed.pass } : null,
-    hits: all.map((thing) => ({ id: thing.id, lon: thing.lon, lat: thing.lat })),
+    hits: all.map((thing) => ({ id: thing.id, lon: thing.lon, lat: thing.lat })),  // what a click can pick
+    // range in m, undefined = none under its name.
     pick: chosen === null ? null : {
       id: chosen.id, lon: chosen.lon, lat: chosen.lat, name: name(chosen), range: picked.flies && ownAt !== null ? chosen.far : undefined,
     },

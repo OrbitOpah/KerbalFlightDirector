@@ -21,9 +21,8 @@ const DROP_EVEN_M = 5;
 const DROP_PX_PER_M = 6;
 const DROP_PX_PER_TENFOLD = 66;
 const DROP_PARKED_M = 1000;
-// The ground rises in from the bottom edge of the picture: it sits lower than the sum above by a share that hides it at
-// LAND_GROUND_FROM_M and is 0 from GROUND_ON_SCALE_M down, m. GROUND_ON_SCALE_M stays over FINAL_ENDS_OVER_M of
-// touchdown.js: the ladder shows up to there and is read off the ground's edge.
+// The ground rises in from the bottom edge: hidden at LAND_GROUND_FROM_M, in its place from GROUND_ON_SCALE_M down, m. That stays
+// over FINAL_ENDS_OVER_M of touchdown.js: the ladder shows up to there and is read off the ground's edge.
 const GROUND_ON_SCALE_M = 600;
 // The edge line of the ground reaches this far over the edge, px: half its stroke.
 const EDGE_HALF_PX = 1.5;

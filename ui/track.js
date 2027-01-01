@@ -1052,18 +1052,14 @@ function nothingDrawn() {
 
 /**
  * Reads the parts of what is on the map beside the path.
- * @returns {object} kinds: per kind of mark its part, the shape of one mark from its middle and how far that reaches, px.
- *   edges: per name along the upper edge its group, its line and the words of its name, and from its box where the line
- *   starts (lineX from the middle of the name, lineTop), how far the box reaches to the left (half), and the top and
- *   the foot of name and box. labels: the names. ranges: the ranges under them. passes: the pass under the name of a
- *   place, each with its el, its word and its time. labelSize: of a name's letters, px. targetPlace: the mark of a
- *   target on the ground
+ * @returns {object} kinds: per kind of mark. edges: per name along the upper edge, in px from the middle of the name
  */
 function readThings(parts) {
   const labels = parts("name");
   const lines = parts("edge-line");
   const kinds = Object.fromEntries(MARK_KINDS.map((kind) => {
     const els = parts(`mark-${kind}`);
+    // The shape of one mark from its middle, and how far it reaches, px.
     return [kind, { els, shape: els[0]?.getAttribute("data-shape") ?? "", reach: Number(els[0]?.getAttribute("data-reach")) }];
   }));
   const edges = parts("edge").map((group, i) => {
@@ -1073,11 +1069,11 @@ function readThings(parts) {
       group,
       name,
       line: lines.slice(i, i + 1),
-      lineX: box.x + box.w / 2,
+      lineX: box.x + box.w / 2,  // where the line starts
       lineTop: box.y + box.h + 1,
-      half: -box.x,
-      top: Number(name[0].getAttribute("y")) - parseFloat(name[0].style.fontSize) * CAP_HIGH,
-      foot: box.y + box.h,
+      half: -box.x,  // how far the box reaches to the left
+      top: Number(name[0].getAttribute("y")) - parseFloat(name[0].style.fontSize) * CAP_HIGH,  // of the name
+      foot: box.y + box.h,  // of the box
     };
   });
   return {
@@ -1085,13 +1081,14 @@ function readThings(parts) {
     edges,
     labels,
     labelSize: labels.length === 0 ? 0 : parseFloat(labels[0].style.fontSize),
-    ranges: parts("range"),
+    ranges: parts("range"),  // under the names
+    // The pass under the name of a place.
     passes: parts("pass").map((pass) => ({
       el: pass,
       word: [...pass.querySelectorAll('[data-part="pass-word"]')],
       time: [...pass.querySelectorAll('[data-part="pass-time"]')],
     })),
-    targetPlace: parts("mark-target-place"),
+    targetPlace: parts("mark-target-place"),  // the mark of a target on the ground
     target: parts("target"),
     targetReach: Number(parts("target")[0]?.getAttribute("data-reach")),
   };

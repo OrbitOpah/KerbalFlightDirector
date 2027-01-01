@@ -1,7 +1,5 @@
-/* The colours of the nine looks beside Dark Mode, which has no block: it is the drawing as drawn. theme.js names the look
-   on <html> as data-theme, and every colour of the drawing reads its variable here.
-   --c-<colour> is a colour as drawn. --<job>-<colour> is the same colour where it stands for something else: fill, line and
-   text by what is painted, the other jobs by the mark data-paint of the piece (JOBS in theme.js).
+/* The nine looks beside Dark Mode, which is the drawing as drawn. theme.js names the look on <html> as data-theme.
+   --c-<colour> is a colour as drawn, --<job>-<colour> the same one where it stands for something else (JOBS in theme.js).
    Written by tests/sheets/themes/colours.py: a colour is changed there, and this file is written anew. */
 
 [data-theme="light"] {

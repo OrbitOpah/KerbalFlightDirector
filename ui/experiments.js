@@ -76,10 +76,7 @@ function keyOf(kind) {
 /**
  * The rows of HERE in their fixed order.
  * @param {object[]} kinds  the kinds of sciKinds() in packs.js
- * @returns {object[]} per row id, name, count, cells and switchOn as the kind has them, and: home, sent in science
- *   points, undefined = nothing to show. tone: "gain" = one more result is worth having, "never" = it cannot work at
- *   this body, "done" for the rest. note. key: "run", "blocked", "eva", "send", "used" or "none". fresh: it counts as
- *   NEW. inAll: RUN ALL NEW runs it
+ * @returns {object[]} a row per kind
  */
 export function rowsOf(kinds) {
   const placeOf = (kind) => (ORDER.includes(kind.id) ? ORDER.indexOf(kind.id) : ORDER.length);
@@ -93,13 +90,13 @@ export function rowsOf(kinds) {
       count: kind.count,
       cells: kind.cells,
       switchOn: kind.switchOn,
-      home: used ? undefined : kind.home,
+      home: used ? undefined : kind.home,  // science points. undefined = nothing to show
       sent: used ? undefined : kind.sent,
-      tone: kind.can === "air" ? "never" : gain ? "gain" : "done",
+      tone: kind.can === "air" ? "never" : gain ? "gain" : "done",  // never = it cannot work at this body
       note: noteOf(kind),
       key: keyOf(kind),
-      fresh: gain && (kind.can === "run" || kind.can === "eva"),
-      inAll: gain && kind.can === "run" && !kind.once && !kind.out,
+      fresh: gain && (kind.can === "run" || kind.can === "eva"),  // it counts as NEW
+      inAll: gain && kind.can === "run" && !kind.once && !kind.out,  // RUN ALL NEW runs it
     };
   });
 }

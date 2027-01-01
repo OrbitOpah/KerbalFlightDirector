@@ -997,9 +997,7 @@ for (const field of SCI_FIELDS) {
   rules.set(`kfd.sci.${field}`, { keys: science.KEYS, work: () => sciNow()[field], sci: true });
 }
 
-// One rule per field of what settings.update() hands back: the theme, Dim, Pixel shift, the question of the reset, whether
-// there is a flight, the stops with their minutes, the layouts, how the screen starts, the screen, No signal, no data, and
-// the start values.
+// One rule per field of what settings.update() hands back.
 const SETUP_FIELDS = [
   "mode", "sight", "dim", "pixelShift", "asking", "flight", ...settings.STOPS, "minutes", "layouts", "start", "screen",
   "canSave", "signal",
